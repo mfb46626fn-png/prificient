@@ -1,20 +1,20 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
-import { useScroll, useMotionValueEvent } from 'framer-motion'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Link } from '@/i18n/routing'
 import ToolsUserMenu from '@/components/tools/ToolsUserMenu'
 import LanguageSwitcher from '@/components/marketing/LanguageSwitcher'
 
 export default function ToolsHeader() {
-    const { scrollY } = useScroll()
     const [scrolled, setScrolled] = useState(false)
 
-    useMotionValueEvent(scrollY, "change", (latest) => {
-        if (latest > 50) setScrolled(true)
-        else setScrolled(false)
-    })
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 50)
+        onScroll()
+        window.addEventListener('scroll', onScroll, { passive: true })
+        return () => window.removeEventListener('scroll', onScroll)
+    }, [])
 
     return (
         <header
@@ -23,24 +23,15 @@ export default function ToolsHeader() {
                 : 'border-transparent bg-transparent h-20'
                 }`}
         >
-            <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
-                {/* Logo */}
-                <a href="https://tools.prificient.com" className="flex items-center gap-3 group">
-                    <div className="w-9 h-9 bg-white rounded-lg flex items-center justify-center overflow-hidden transition-transform group-hover:scale-105">
-                        <Image
-                            src="/toolslogo.png"
-                            alt="Prificient Araçlar"
-                            width={28}
-                            height={28}
-                            className="object-contain"
-                        />
-                    </div>
-                    <span className="text-xl font-bold tracking-tight text-white">
-                        Prificient <span className="text-neutral-500">Tools</span>
+            <div className="max-w-6xl mx-auto px-5 sm:px-6 h-full flex items-center justify-between">
+                <Link href="/" className="flex items-center gap-3 group">
+                    <span className="w-9 h-9 bg-white rounded-lg flex items-center justify-center overflow-hidden transition-transform group-hover:scale-105">
+                        <Image src="/toolslogo.png" alt="" width={28} height={28} className="object-contain" priority />
                     </span>
-                </a>
-
-                {/* Right Side - User Menu */}
+                    <span className="text-xl font-bold tracking-tight text-white">
+                        Prificient <span className="text-neutral-400">Tools</span>
+                    </span>
+                </Link>
                 <div className="flex items-center gap-4">
                     <LanguageSwitcher />
                     <ToolsUserMenu />

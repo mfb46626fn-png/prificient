@@ -17,12 +17,13 @@ export async function saveCalculation(
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return
 
-    await supabase.from('tool_calculations').insert({
+    const { error } = await supabase.from('tool_calculations').insert({
         user_id: user.id,
         tool_name: toolName,
         inputs,
         results,
     })
+    if (error) throw error
 }
 
 export async function getCalculationHistory(

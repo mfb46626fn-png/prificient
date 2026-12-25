@@ -1,61 +1,37 @@
-import { MetadataRoute } from 'next'
-import { getPostSlugs, getHelpCategories } from '@/lib/mdx'
+import type { MetadataRoute } from 'next'
+import { headers } from 'next/headers'
+import { getAllPosts, getHelpCategories, isoDate } from '@/lib/mdx'
+import { languageUrls, pageUrl, SITE_URL, TOOLS_URL, type SiteLang } from '@/lib/seo'
+import { ALL_SLUGS } from '@/lib/tools/catalog'
+import { RATES_UPDATED } from '@/lib/tools/rates'
 
-const BASE_URL = 'https://prificient.com'
+const LANGS: SiteLang[] = ['tr', 'en']
 
-export default function sitemap(): MetadataRoute.Sitemap {
-    // Statik sayfalar
-    const staticPages = [
-        '',
-        '/about',
-        '/contact',
-        '/blog',
-        '/help',
-        '/login',
-        '/signup',
-        '/legal/privacy',
-        '/legal/terms',
-        '/legal/kvkk',
-        '/legal/cookie',
-    ].map((route) => ({
-        url: `${BASE_URL}${route}`,
-        lastModified: new Date(),
-        changeFrequency: 'monthly' as const,
-        priority: route === '' ? 1 : 0.8,
-    }))
+const bilingual = (base: string, path: string, lastModified?: string): MetadataRoute.Sitemap =>
+    LANGS.map((lang) => ({ url: pageUrl(base, lang, path), lastModified, alternates: { languages: languageUrls(base, path) } }))
 
-    // Blog yazıları
-    const blogSlugs = getPostSlugs('blog')
-    const blogPages = blogSlugs.map((slug) => ({
-        url: `${BASE_URL}/blog/${slug}`,
-        lastModified: new Date(),
-        changeFrequency: 'weekly' as const,
-        priority: 0.7,
-    }))
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+    const host = (await headers()).get('host') ?? ''
+    if (host.startsWith('app.')) return []
 
-    // Help makaleleri
-    const helpCategories = getHelpCategories()
-    const helpPages: MetadataRoute.Sitemap = []
-
-    // Kategori sayfaları
-    for (const cat of helpCategories) {
-        helpPages.push({
-            url: `${BASE_URL}/help/${cat.id}`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly' as const,
-            priority: 0.6,
-        })
-
-        // Makale sayfaları
-        for (const article of cat.articles) {
-            helpPages.push({
-                url: `${BASE_URL}/help/${cat.id}/${article.slug}`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly' as const,
-                priority: 0.6,
-            })
-        }
+    if (host.startsWith('tools.')) {
+        return [
+            ...bilingual(TOOLS_URL, '', RATES_UPDATED),
+            ...ALL_SLUGS.flatMap((slug) => bilingual(TOOLS_URL, `/tools/${slug}`, RATES_UPDATED)),
+        ]
     }
 
-    return [...staticPages, ...blogPages, ...helpPages]
+    // Blog ve yardım yalnızca Türkçe
+    const posts = getAllPosts()
+    const help = getHelpCategories()
+    return [
+        ...bilingual(SITE_URL, ''),
+        { url: `${SITE_URL}/blog`, lastModified: isoDate(posts[0]?.frontmatter.date) },
+        ...posts.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: isoDate(p.frontmatter.date) })),
+        { url: `${SITE_URL}/help` },
+        ...help.flatMap((c) => [
+            { url: `${SITE_URL}/help/${c.id}` },
+            ...c.articles.map((a) => ({ url: `${SITE_URL}/help/${c.id}/${a.slug}`, lastModified: isoDate(a.frontmatter.lastUpdated) })),
+        ]),
+    ]
 }

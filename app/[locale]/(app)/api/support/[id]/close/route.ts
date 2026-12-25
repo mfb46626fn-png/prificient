@@ -13,7 +13,6 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         // For now, let's rely on the metadata/email check again or middleware if setup.
         const isAdmin = user && (
             user.app_metadata?.role === 'prificient_admin' ||
-            user.user_metadata?.role === 'prificient_admin' ||
             ['can@prificient.com', 'info@prificient.com', 'mcanakarofficial@gmail.com'].includes(user.email || '')
         );
 

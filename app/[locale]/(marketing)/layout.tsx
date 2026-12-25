@@ -1,26 +1,22 @@
-import type { Metadata } from 'next'
+import type { Viewport } from 'next'
+import { setRequestLocale } from 'next-intl/server'
 import GlobalHeader from '@/components/marketing/GlobalHeader'
 import GlobalFooter from '@/components/marketing/GlobalFooter'
+import GoogleAnalytics from '@/components/analytics/GoogleAnalytics'
 
-export const metadata: Metadata = {
-  title: 'Prificient — E-Ticarette Gerçek Kâr Devrimi',
-  description: 'Ciro değil, gerçek kâr. Prificient, e-ticaret işletmenizin finansal gerçeklerini gözler önüne seriyor. Satış yapıp para kaybedenler için değil, büyümek isteyenler için.',
-  keywords: ['e-ticaret', 'kâr analizi', 'shopify', 'roas', 'finansal yönetim', 'prificient'],
-  openGraph: {
-    title: 'Prificient — Gerçek Kâr Devri Başlıyor',
-    description: 'E-ticarette ciro yanılgısını bitiren finansal işletim sistemi.',
-    type: 'website',
-    url: 'https://prificient.com',
-  },
-}
+export const viewport: Viewport = { themeColor: '#050505' }
 
-export default function MarketingLayout({
+export default async function MarketingLayout({
   children,
+  params,
 }: {
   children: React.ReactNode
+  params: Promise<{ locale: string }>
 }) {
+  setRequestLocale((await params).locale)
   return (
-    <div className="min-h-screen bg-[#050505] text-white antialiased flex flex-col selection:bg-red-500/30 selection:text-white">
+    <div className="min-h-screen bg-[#050505] text-white antialiased flex flex-col selection:bg-neutral-800 selection:text-white">
+      <GoogleAnalytics />
       <GlobalHeader />
       <main className="flex-1">
         {children}

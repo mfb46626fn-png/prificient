@@ -227,6 +227,14 @@ function parseTurkishDate(dateStr: string): Date {
     return new Date(dateStr)
 }
 
+/** "28 Ocak 2026" → "2026-01-28". Tarih okunamıyorsa undefined. */
+export function isoDate(dateStr?: string): string | undefined {
+    if (!dateStr) return undefined
+    const d = parseTurkishDate(dateStr)
+    if (Number.isNaN(d.getTime())) return undefined
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
 /**
  * İçerikten başlıkları (h2, h3) çıkarır - TOC için
  */

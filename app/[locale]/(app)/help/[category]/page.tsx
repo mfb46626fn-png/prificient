@@ -4,6 +4,7 @@ import { getHelpCategories, getHelpArticles } from '@/lib/mdx'
 import { ArrowLeft, ArrowRight, FileText } from 'lucide-react'
 import Link from 'next/link'
 import { Metadata } from 'next'
+import { SITE_URL } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 
 interface Props {
@@ -27,6 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
         title: `${cat.title} | Yardım Merkezi | Prificient`,
         description: cat.description,
+        alternates: { canonical: `${SITE_URL}/help/${category}` },
+        robots: { index: true, follow: true },
     }
 }
 

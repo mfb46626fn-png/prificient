@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { ToolCalculation } from '@/lib/tools/calculations'
 import { getCalculationHistory } from '@/lib/tools/calculations'
+import { useTranslations, useLocale } from 'next-intl'
 
 interface HistoryPanelProps {
     supabase: SupabaseClient
@@ -14,6 +15,8 @@ interface HistoryPanelProps {
 }
 
 export default function CalculationHistory({ supabase, toolName, onLoad, refreshKey, formatSummary }: HistoryPanelProps) {
+    const t = useTranslations('History')
+    const locale = useLocale()
     const [history, setHistory] = useState<ToolCalculation[]>([])
     const [open, setOpen] = useState(false)
     const [loading, setLoading] = useState(false)
@@ -32,7 +35,7 @@ export default function CalculationHistory({ supabase, toolName, onLoad, refresh
 
     const formatDate = (iso: string) => {
         const d = new Date(iso)
-        return d.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+        return d.toLocaleDateString(locale === 'en' ? 'en-US' : 'tr-TR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
     }
 
     return (
@@ -45,7 +48,7 @@ export default function CalculationHistory({ supabase, toolName, onLoad, refresh
                     <svg className="w-4 h-4 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <span className="text-sm font-semibold text-white">Geçmiş Hesaplamalarınız</span>
+                    <span className="text-sm font-semibold text-white">{t('title')}</span>
                     <span className="text-xs text-neutral-400 bg-white/5 px-2 py-0.5 rounded-full border border-white/5">{history.length}</span>
                 </div>
                 <svg className={`w-4 h-4 text-neutral-500 transition-transform ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -56,7 +59,7 @@ export default function CalculationHistory({ supabase, toolName, onLoad, refresh
             {open && (
                 <div className="border-t border-white/5 divide-y divide-white/5">
                     {loading ? (
-                        <div className="px-6 py-4 text-center"><p className="text-sm text-neutral-500 animate-pulse">Yükleniyor...</p></div>
+                        <div className="px-6 py-4 text-center"><p className="text-sm text-neutral-500 animate-pulse">{t('loading')}</p></div>
                     ) : history.map((calc) => (
                         <button
                             key={calc.id}

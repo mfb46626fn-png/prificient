@@ -4,11 +4,16 @@ import { getAllPosts } from '@/lib/mdx'
 import { ArrowRight, Calendar, Clock } from 'lucide-react'
 import Link from 'next/link'
 import { Metadata } from 'next'
+import { SITE_URL, TOOLS_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
     title: 'Blog | Prificient - E-Ticaret Finans Rehberleri',
     description: 'E-ticaret finansını yönetmek, kârlılığı artırmak ve gizli maliyetleri keşfetmek için stratejik rehberler.',
+    alternates: { canonical: `${SITE_URL}/blog` },
+    robots: { index: true, follow: true },
     openGraph: {
+        url: `${SITE_URL}/blog`,
+        images: [`${TOOLS_URL}/og/tr/marketing.png`],
         title: 'E-Ticaret Finans Blogu | Prificient',
         description: 'ROAS yanılsamaları, gizli giderler ve gerçek kâr analizleri.',
         type: 'website',

@@ -59,13 +59,14 @@ export async function saveFinancialAudit(
     insightTitle: string | null
 ): Promise<void> {
 
-    await supabase.from('financial_audits').insert({
+    const { error } = await supabase.from('financial_audits').insert({
         user_id: userId,
         tool_slug: toolSlug,
         inputs,
         severity_level: severityLevel,
         insight_title: insightTitle,
     })
+    if (error) throw error
 }
 
 export async function getAuditHistory(

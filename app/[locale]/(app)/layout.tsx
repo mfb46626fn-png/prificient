@@ -12,9 +12,14 @@ import GlobalBanner from '@/components/GlobalBanner'
 
 const inter = Inter({ subsets: ['latin'] });
 
+// Panel sayfaları kullanıcıya özeldir; önbelleğe alınmaz
+export const dynamic = 'force-dynamic';
+
 export const metadata = {
   title: 'Prificient',
   description: 'Finansal Veri Yönetimi',
+  // Blog, yardım ve iletişim sayfaları kendi robots ayarıyla bunu açar
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({
@@ -23,8 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr">
-      <body className={inter.className}>
+      <div className={inter.className}>
         <AutoLogoutProvider> {/* <--- EN DIŞ KATMANA EKLEDIK */}
           <CurrencyProvider>
             <PreferencesProvider>
@@ -41,7 +45,6 @@ export default function RootLayout({
             </PreferencesProvider>
           </CurrencyProvider>
         </AutoLogoutProvider>
-      </body>
-    </html>
+      </div>
   );
 }

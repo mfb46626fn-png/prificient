@@ -1,68 +1,94 @@
-// ─── Tool Factory Type Definitions ──────────────────────
+// ─── Araç altyapısı: tip tanımları ──────────────────────
 
-export type InputType = 'number' | 'currency' | 'percent' | 'text'
-export type ResultType = 'currency' | 'percent' | 'number' | 'text'
-export type ToolCategory = 'finance' | 'marketing' | 'operations' | 'utility'
+export type Lang = 'tr' | 'en'
+export type L = { tr: string; en: string }
+
+export type ToolCategory = 'marketplace' | 'finance' | 'marketing' | 'campaign' | 'operations' | 'utility'
 export type PlatformType = 'global' | 'shopify' | 'amazon' | 'trendyol' | 'hepsiburada' | 'etsy'
+export type Currency = 'TRY' | 'USD'
 
-// ─── Insight Engine ─────────────────────────────────────
-
+export type InputType = 'number' | 'currency' | 'percent' | 'text' | 'select'
+export type ResultType = 'currency' | 'percent' | 'number' | 'text' | 'multiple'
+export type Sentiment = 'positive' | 'negative' | 'neutral'
 export type InsightLevel = 'success' | 'warning' | 'danger'
 
 export interface ToolInsight {
-    value: string           // Hesaplanan değer (Örn: "3.2x", "%15")
-    level: InsightLevel     // Kart rengi (yeşil, sarı, kırmızı)
-    title: string           // Başlık (Örn: "Nakit Yakıyorsunuz!")
-    message: string         // Durum açıklaması
-    recommendation: string  // Prificient tavsiyesi
+    value: string
+    level: InsightLevel
+    title: string
+    message: string
+    recommendation: string
 }
-
-// ─── Tool Input / Result ────────────────────────────────
 
 export interface ToolInput {
     id: string
-    label: string
+    label: L
     type: InputType
     defaultValue: number | string
-    placeholder?: string
-    tooltip?: string
+    hint?: L
+    options?: { value: string; label: L }[]
+    /** Para birimi aracın genelinden farklıysa */
+    currency?: Currency
+    min?: number
+    max?: number
+}
+
+/** Formüllere giden bağlam: sayılar, metinler/seçimler ve dil */
+export interface Ctx {
+    n: Record<string, number>
+    t: Record<string, string>
+    lang: Lang
 }
 
 export interface ToolResult {
     id: string
-    label: string
+    label: L
     type: ResultType
-    formula: (inputs: Record<string, number>, rawInputs?: Record<string, string>) => number | string
+    /** null: bu girdilerle anlamlı bir sonuç yok (ekranda "—" görünür) */
+    formula: (c: Ctx) => number | string | null
+    currency?: Currency
+    description?: L
+    sentiment?: (value: number) => Sentiment
+    /** Kartın en üstünde büyük gösterilir */
+    primary?: boolean
+    /** Yalnızca giriş yapan kullanıcıya, analiz kartının içinde gösterilir */
     isLocked?: boolean
-    /** Optional description shown below the result */
-    description?: string
-    /** Optional: positive = good, negative = bad (for color coding) */
-    sentiment?: (value: number | string) => 'positive' | 'negative' | 'neutral'
-    /** Locked insight analysis — returns a rich intelligence card */
-    insight?: (inputs: Record<string, number>) => ToolInsight
+    /** Metin sonuçlarda kopyala düğmesi */
+    copyable?: boolean
 }
 
-// ─── Tool Config ────────────────────────────────────────
-
-export interface ToolFAQ {
-    question: string
-    answer: string
-}
-
-export interface ToolConfig {
+/** İstemciye giden hesaplama tanımı */
+export interface ToolLogic {
     slug: string
-    title: string
-    description: string
-    category: ToolCategory
-    platforms: PlatformType[]
-    color: string
-    icon: string // SVG path d attribute for hero icon
+    currency: Currency
     inputs: ToolInput[]
     results: ToolResult[]
-    content: {
-        intro: string
-        howItWorks: string // What the tool does and how to use it
-        details: string
-        faq: ToolFAQ[]
-    }
+    insight?: (c: Ctx) => ToolInsight
+}
+
+/** Liste, menü ve site haritasında kullanılan hafif kayıt */
+export interface ToolMeta {
+    slug: string
+    title: L
+    description: L
+    category: ToolCategory
+    platforms: PlatformType[]
+    icon: string
+    related: string[]
+}
+
+export interface ToolSource {
+    label: string
+    url: string
+}
+
+/** Yalnızca sunucuda işlenen sayfa metni */
+export interface ToolContent {
+    seoTitle: L
+    seoDescription: L
+    intro: L
+    formula: { tr: string[]; en: string[] }
+    sections: { heading: L; body: L }[]
+    faq: { q: L; a: L }[]
+    sources?: ToolSource[]
 }

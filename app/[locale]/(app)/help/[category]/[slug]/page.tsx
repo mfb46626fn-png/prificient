@@ -1,10 +1,11 @@
 import LandingHeader from '@/components/LandingHeader'
 import LandingFooter from '@/components/LandingFooter'
-import { getHelpCategories, getHelpArticle, getHelpArticles, extractHeadings } from '@/lib/mdx'
+import { getHelpCategories, getHelpArticle, getHelpArticles, extractHeadings, isoDate } from '@/lib/mdx'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import { Calendar, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 import { Metadata } from 'next'
+import { SITE_URL } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 
 interface Props {
@@ -27,16 +28,15 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { category, slug } = await params
     const article = getHelpArticle(category, slug)
-    const categories = getHelpCategories()
-    const cat = categories.find(c => c.id === category)
-
     if (!article) {
         return { title: 'Makale Bulunamadı' }
     }
 
     return {
-        title: `${article.frontmatter.title} | ${cat?.title || 'Yardım'} | Prificient`,
+        title: `${article.frontmatter.title} | Prificient Yardım`,
         description: article.frontmatter.description,
+        alternates: { canonical: `${SITE_URL}/help/${category}/${slug}` },
+        robots: { index: true, follow: true },
     }
 }
 
@@ -51,7 +51,7 @@ function TechArticleSchema({ article, category, slug }: {
         '@type': 'TechArticle',
         headline: article.frontmatter.title,
         description: article.frontmatter.description,
-        dateModified: article.frontmatter.lastUpdated,
+        dateModified: isoDate(article.frontmatter.lastUpdated),
         publisher: {
             '@type': 'Organization',
             name: 'Prificient',

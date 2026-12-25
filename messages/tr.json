@@ -1,107 +1,258 @@
 {
     "MarketingHome": {
         "hero": {
-            "badge": "Statükoya Meydan Okuyoruz",
-            "headline": "E-Ticarette Ciro Büyütmek Yetmez.",
-            "description": "Hangi ürünün çok sattığını değil, <white>hangi ürünün sizi batırdığını saniyesinde görün.</white> Boş ciro yaratan stokları sistemden hızla ayıklayın. Satış başı kargo farkları, iade firesi, kur dalgalanmaları ve pazaryeri ceza kesintileri... <white>Gizli komisyonları tek ekranda yakalayın</white> ve kârlılığınızı kordon altına alın. Shopify, Amazon, Etsy, Trendyol. Parça parça rapor ekranlarından kurtulun. <white>Tüm operasyonunuz tek bir 'Gerçek Kâr' defterinde birleşecek.</white>",
-            "ctaPrimary": "Erken Erişim Talep Et",
-            "ctaSecondary": "Ücretsiz Kâr Araçlarını Keşfet"
+            "badge": "Geliştirme Aşamasında",
+            "headline": "E-ticarette ciro değil, gerçek kârı görün.",
+            "description": "Satış ciro gösterir, iade/kargo/komisyon/kur farkı düşülünce gerçek kâr ortaya çıkar. Prificient, bunu tek ekranda gösterecek bir finansal panel olarak geliştiriliyor.",
+            "emailPlaceholder": "E-posta adresinizi girin",
+            "ctaPrimary": "Bekleme Listesine Katıl",
+            "ctaSecondary": "Ücretsiz Araçları Dene"
         },
-        "illusion": {
-            "headlineLine1": "Gözden Kaçan Metriklerin",
-            "headlineLine2": "Maliyeti Vardır.",
-            "description": "Yüksek bir ROAS veya rekor bir ciro her zaman kârlılık anlamına gelmez. İadeler, kargo baremleri, gizli komisyonlar ve kur farkları birleştiğinde tablonun rengi değişebilir. Biz, bu karmaşık verileri alıp size saf ve net bir 'Net Kâr' gerçeği sunuyoruz.",
+        "why": {
+            "badge": "Neden Gerekli?",
+            "headline": "Gözden Kaçan Maliyetler Kârı Nasıl Eritir?",
+            "description": "E-ticarette büyümenin önündeki en büyük engel, fatura ve paneller arasında kaybolan gizli maliyetlerdir.",
             "card1": {
                 "title": "Brüt Ciro Tuzağı",
-                "description": "Shopify size bugün 50.000 TL sattığınızı söyler. İadeleri, kargo baremlerini, depolama giderlerini ve ödeme altyapısı kesintilerini <highlight>asla hesaba katmaz.</highlight> O cironun sadece bir yanılsama olduğunu ay sonunda fark edersiniz."
+                "description": "Mağaza panelleri toplam ciroyu gösterir; ancak iade, kargo ve ödeme kesintilerini net yansıtmaz. Gerçek kârlılık ancak tüm bu gizli maliyetler düşüldüğünde anlaşılır."
             },
             "card2": {
-                "title": "ROAS Yalanı",
-                "description": "Reklam panelinizde ROAS 4.0 görünebilir. Ancak o satıştan gelen iadeler, promosyon kodları ve platform bedelleri düşüldüğünde o reklam kampanyası <danger>aslında zarar yazıyordur.</danger> Meta sizin harcamanızı ister, kâr etmenizi değil."
+                "title": "ROAS Yanılgısı",
+                "description": "Reklam panelindeki yüksek ROAS, iadeler ve platform komisyonları düşüldüğünde yanıltıcı olabilir. Prificient, reklam harcamanızın ciroya değil net kâra olan gerçek etkisini ölçmeyi hedefler."
             },
             "card3": {
                 "title": "Sessiz Kan Kaybı",
-                "description": "Ay sonu geldiğinde, ekrandaki yüksek ciro ile cebinizdeki nakit uyuşmaz. Çünkü sizin bir \"raporlama aracına\" değil, arka planda çalışan <highlight>dijital bir CFO'ya</highlight> ihtiyacınız var."
+                "description": "Ay sonunda kasaya giren nakit ile tablolardaki kâr beklentisi uyuşmayabilir. Operasyonun her adımında biriken küçük maliyet kalemleri zamanla kârlılığı eritir."
             }
         },
-        "vision": {
-            "badge": "Prificient Vizyonu",
-            "headline": "İşletim Sisteminiz Böyle Çalışmalı.",
-            "title": "Her Şeyi Tek Ekrandan Görün",
-            "description": "Geliştirme sürecimiz ne kadar sürerse sürsün, vizyonumuz net: <white>Shopify, Amazon, Etsy, Trendyol ve Hepsiburada.</white> Hangi platformda satarsanız satın, Prificient sizin tek finansal gerçeğiniz olacak. Şu an temelleri atıyoruz, çok yakında tüm ekosistemi bağlıyoruz.",
-            "comingSoon": "Coming Soon"
+        "roadmap": {
+            "badge": "Yol Haritası",
+            "headline": "Planlanan Özellikler",
+            "description": "E-ticaret ekosistemindeki ana satış kanallarını tek bir net kâr panelinde birleştirmek için çalışıyoruz.",
+            "statusPlanned": "Planlanıyor",
+            "integrationsTitle": "Mağaza ve Pazaryeri Entegrasyonları",
+            "platformDesc": {
+                "store": "E-ticaret mağazası",
+                "marketplace": "Pazaryeri satışları",
+                "amazon": "FBA ve FBM",
+                "global": "Global satışlar"
+            },
+            "note": "* Entegrasyonlar geliştirme takvimine göre sırayla devreye alınacaktır."
         },
-        "beta": {
-            "badge": "Erken Erişim",
-            "headlineLine1": "Birlikte İnşa Ediyoruz:",
-            "headlineLine2": "Kapalı Beta Süreci",
-            "card1": {
-                "title": "Sınırlı Kontenjan",
-                "description": "Sistemin stabilitesini korumak ve her kullanıcıya maksimum değer sunmak için şimdilik sadece onaylanmış, sınırlı sayıda mağazayı içeri alıyoruz."
+        "toolsSection": {
+            "badge": "Şimdi Ne Kullanabilirsiniz?",
+            "headline": "Ücretsiz Hesaplama Araçlarımız Yayında",
+            "description": "Panel geliştirme sürecimiz devam ederken, kârlılığınızı hemen test edebileceğiniz ücretsiz araçlarımızı kullanabilirsiniz.",
+            "viewAll": "Tüm Araçları İncele",
+            "tool1": {
+                "title": "Trendyol Net Kâr ve Kargo Hesaplayıcı",
+                "description": "Komisyon, kargo baremi ve KDV kesintilerini hesaplayarak ürün başı net kârınızı bulun."
             },
-            "card2": {
-                "title": "Birebir Onboarding",
-                "description": "Kabul edildiğinizde sizi yalnız bırakmıyoruz. Sistemin kurulumunu ve ilk finansal okumanızı birlikte yapıyoruz."
+            "tool2": {
+                "title": "Gerçek Kâr Simülatörü",
+                "description": "Farklı satış, iade ve maliyet senaryolarında net kâr marjınızı test edin."
             },
-            "card3": {
-                "title": "Sürekli İletişim",
-                "description": "Siz bizim ilk partnerlerimizsiniz. Özellikleri sizin geri bildirimlerinizle, sizin ihtiyaçlarınıza göre şekillendireceğiz."
+            "tool3": {
+                "title": "ROAS Hesaplayıcı",
+                "description": "Reklam harcamanızın başa baş ve hedef kâr noktalarını analiz edin."
             },
-            "form": {
-                "badge": "Erken Erişim",
-                "title": "Başvuru Formu",
-                "description": "Detayları eksiksiz doldurarak kapalı beta inceleme sürecine katılın."
+            "tool4": {
+                "title": "Break-Even ROAS",
+                "description": "Zarar etmemek için reklamlarınızda yakalamanız gereken minimum ROAS değerini bulun."
+            },
+            "calculate": "Ücretsiz hesapla",
+            "tags": {
+                "t1": "Trendyol / Pazaryeri",
+                "t2": "Genel finans",
+                "t3": "Pazarlama ve reklam",
+                "t4": "Başa baş noktası"
             }
+        },
+        "waitlist": {
+            "badge": "Bekleme Listesi",
+            "title": "Gelişmelerden İlk Siz Haberdar Olun",
+            "description": "Panel hazır olduğunda bildirim almak ve ilk kullanıcılardan olmak için e-posta adresinizi bırakın.",
+            "emailLabel": "E-posta Adresi",
+            "emailPlaceholder": "ornek@sirketiniz.com",
+            "platformLabel": "Ana Satış Platformunuz (İsteğe bağlı)",
+            "platformPlaceholder": "Platform seçiniz...",
+            "platformOptions": {
+                "trendyol": "Trendyol",
+                "hepsiburada": "Hepsiburada",
+                "shopify": "Shopify",
+                "amazon": "Amazon",
+                "etsy": "Etsy",
+                "other": "Diğer"
+            },
+            "orderVolumeLabel": "Aylık Sipariş Hacminiz (İsteğe bağlı)",
+            "orderVolumePlaceholder": "Hacim seçiniz...",
+            "consentText": "Kişisel verilerimin Gizlilik Politikası kapsamında işlenmesini kabul ediyorum.",
+            "submitButton": "Bekleme Listesine Katıl",
+            "submitting": "Ekleniyor...",
+            "successTitle": "Teşekkürler, listeye eklendiniz.",
+            "successDescription": "Ürünümüz geliştirme aşamasındadır. Yeni güncellemeler ve ilk erişim hazır olduğunda sizinle iletişime geçeceğiz.",
+            "alreadyRegisteredTitle": "Zaten listedesiniz.",
+            "alreadyRegisteredDescription": "Bu e-posta adresi daha önce bekleme listesine eklenmiş. Gelişmelerden sizi haberdar edeceğiz.",
+            "consentBefore": "Kişisel verilerimin",
+            "consentLink": "Gizlilik Politikası",
+            "consentAfter": "kapsamında işlenmesini kabul ediyorum.",
+            "ordersPerMonth": "sipariş / ay",
+            "tryTools": "Bu sırada ücretsiz hesaplama araçlarımızı kullanabilirsiniz.",
+            "toolsLink": "Araçları incele",
+            "genericError": "Kayıt sırasında bir hata oluştu. Lütfen tekrar deneyin."
         }
     },
     "GlobalHeader": {
-        "vision": "Vizyonumuz",
-        "illusion": "Neler Çözüyoruz?",
+        "why": "Neden Gerekli?",
+        "roadmap": "Planlananlar",
         "tools": "Ücretsiz Araçlar",
-        "cta": "Kapalı Beta Başvurusu"
+        "cta": "Bekleme Listesi",
+        "free": "Ücretsiz",
+        "navLabel": "Ana menü"
     },
     "GlobalFooter": {
-        "headline": "E-Ticaretin Finansal Geleceği",
+        "headline": "E-Ticarette Gerçek Net Kâr Paneli",
+        "subline": "Ürünümüz geliştirme aşamasındadır. Ücretsiz araçlarımızı kullanarak maliyetlerinizi hemen optimize edebilirsiniz.",
         "categories": {
             "tools": "Ücretsiz Araçlar",
             "prificient": "Prificient",
             "legal": "Yasal"
         },
         "links": {
-            "roas": "ROAS Gerçeklik Kontrolü",
-            "profit": "Net Kâr Simülatörü",
-            "shipping": "Kargo Barem Zararı",
-            "allTools": "Tüm Araçlar &rarr;",
-            "vision": "Vizyon Manifestosu",
-            "beta": "Kapalı Beta Süreci",
-            "contact": "İletişim Kurun",
+            "roas": "ROAS Hesaplama",
+            "profit": "Net Kâr Hesaplama",
+            "trendyol": "Trendyol Kâr Hesaplama",
+            "breakEven": "Başa Baş ROAS Hesaplama",
+            "allTools": "Tüm araçlar →",
+            "why": "Neden Gerekli?",
+            "roadmap": "Yol Haritası",
+            "waitlist": "Bekleme Listesi",
+            "contact": "destek@prificient.com",
             "privacy": "Gizlilik Politikası",
             "terms": "Kullanım Şartları",
             "cookie": "Çerez Politikası"
         },
         "rights": "Tüm hakları saklıdır."
     },
-    "ToolsHeader": {
-        "tools": "Tools"
-    },
     "ToolsHome": {
-        "badge": "Ücretsiz Araçlar",
-        "title": "E-Ticaretin Hangi Alanındasınız?",
-        "description": "Kârınızı gerçek verilerle hesaplayın. Platformunuzu seçin, size özel araçları keşfedin.",
+        "title": "Ücretsiz E-Ticaret Hesaplama Araçları",
+        "description": "Komisyon, kargo, KDV, iade ve reklam çıktıktan sonra elinizde ne kaldığını görün. {count} araç, güncel oranlar. Hesaplamak için kayıt gerekmez.",
+        "searchLabel": "Araç ara",
+        "searchPlaceholder": "Araç ara: komisyon, ROAS, iade...",
+        "platformLabel": "Platforma göre süz",
         "filters": {
             "all": "Tümü",
-            "global": "Shopify / Global",
+            "trendyol": "Trendyol",
+            "hepsiburada": "Hepsiburada",
             "amazon": "Amazon",
-            "trendyolDb": "Trendyol & HB",
-            "etsy": "Etsy"
+            "etsy": "Etsy",
+            "shopify": "Kendi sitem / Shopify"
         },
-        "showing": "{count} ARAÇ GÖSTERİLİYOR",
-        "start": "Kullanmaya Başla",
-        "new": "YENİ",
+        "count": "{count, plural, one {# araç} other {# araç}}",
+        "empty": "Bu aramaya uyan araç yok.",
+        "clear": "Aramayı temizle",
+        "aboutTitle": "Hesaplamalar neye dayanıyor?",
+        "aboutText": "Pazaryeri komisyonları, kargo tarifeleri ve ödeme oranları platformların yayımladığı belgelerden ve güncel derlemelerden alınır; her araç sayfasında formül, örnek hesap ve kaynak bulunur. Oranlar son olarak {date} tarihinde güncellendi.",
+        "startTitle": "Nereden başlamalı?",
+        "start1": "Pazaryerinde satıyorsanız önce sipariş başına net kârınızı görün:",
+        "start2": "Kendi sitenizde reklam veriyorsanız zarar etmeyeceğiniz sınırı bulun:",
+        "start3": "Ay sonunda ne kaldığını bilmiyorsanız:",
         "cta": {
-            "title": "Daha Fazlasını mı İstiyorsun?",
-            "description": "Prificient Dashboard ile tüm e-ticaret finansal verilerini tek panelden yönet.",
-            "button": "Erken Erişim Talep Et"
+            "title": "Bu hesabı her gün elle yapmayın",
+            "description": "Prificient, mağazanızın net kârını tek panelde gösterecek. Şu anda geliştiriliyor; bekleme listesine katılabilirsiniz.",
+            "button": "Bekleme listesine katıl"
         }
+    },
+    "ToolsUserMenu": {
+        "role": "Analist",
+        "quickAccess": "Hızlı Erişim",
+        "profile": "Profil",
+        "vault": "Kasam",
+        "recentAnalyses": "Son Analizler",
+        "noHistory": "Henüz analiz geçmişiniz yok.",
+        "discoverTools": "Araçları Keşfet",
+        "allHistory": "Tüm Analiz Geçmişi",
+        "signOut": "Çıkış Yap",
+        "defaultUser": "Kullanıcı",
+        "critical": "Kritik",
+        "warning": "Uyarı",
+        "stable": "Stabil"
+    },
+    "Calculator": {
+        "enterData": "Bilgileriniz",
+        "exampleNote": "Kutularda örnek değerler var. Kendi bilgilerinizi yazın, sonuç anında güncellenir.",
+        "reset": "Örneğe dön",
+        "seeResults": "Sonucu gör",
+        "results": "Sonuçlar",
+        "copy": "Kopyala",
+        "copied": "Kopyalandı",
+        "analysisLabel": "Prificient analizi",
+        "recommendation": "Ne yapmalı?",
+        "lockedTitle": "Bu sonucun yorumunu görün",
+        "lockedText": "Ücretsiz giriş yapın; rakamların ne anlama geldiğini, öneriyi ve aşağıdaki değerleri açın.",
+        "lockedItem": "Kişisel yorum ve öneri",
+        "saveToVault": "Kasama kaydet",
+        "saving": "Kaydediliyor...",
+        "savedToVault": "Kasaya kaydedildi",
+        "saveError": "Kaydedilemedi, tekrar deneyin",
+        "downloadPdf": "PDF raporu indir",
+        "preparing": "Hazırlanıyor...",
+        "pdfError": "PDF oluşturulamadı, tekrar deneyin",
+        "googleLogin": "Google ile giriş yap",
+        "waitingTab": "Açılan sekmede giriş yapın. Bu sayfa kendiliğinden güncellenir.",
+        "emailLogin": "E-posta ile giriş yap",
+        "emailPlaceholder": "ornek@email.com",
+        "emailLabel": "E-posta adresi",
+        "codeLabel": "8 haneli kod",
+        "send": "Gönder",
+        "otpSent": "{email} adresine 8 haneli kod gönderildi.",
+        "sendError": "Kod gönderilemedi. Adresi kontrol edip tekrar deneyin.",
+        "verify": "Doğrula",
+        "useOtherEmail": "Farklı e-posta kullan",
+        "freeNote": "Ücretsiz. Kart bilgisi istenmez.",
+        "invalidCode": "Kod geçersiz veya süresi dolmuş."
+    },
+    "ToolsFooter": {
+        "home": "prificient.com",
+        "privacy": "Gizlilik Politikası",
+        "terms": "Kullanım Şartları",
+        "contact": "İletişim",
+        "otherLanguage": "English"
+    },
+    "History": {
+        "title": "Geçmiş hesaplamalarınız",
+        "loading": "Yükleniyor..."
+    },
+    "ToolPage": {
+        "home": "Araçlar",
+        "breadcrumb": "Sayfa yolu",
+        "updated": "Son güncelleme: {date}",
+        "formula": "Nasıl hesaplanır?",
+        "example": "Örnek hesap",
+        "exampleText": "Aşağıdaki değerler girildiğinde araç şu sonuçları verir:",
+        "inputs": "Girilen",
+        "outputs": "Sonuç",
+        "faq": "Sıkça sorulan sorular",
+        "sources": "Kaynaklar",
+        "sourcesNote": "Oranlar zamanla değişir. Karar vermeden önce kendi panelinizdeki güncel değerleri kontrol edin. Bu sayfa mali veya hukuki danışmanlık yerine geçmez.",
+        "related": "Bununla birlikte kullanın"
+    },
+    "Vault": {
+        "title": "Kasam",
+        "lockedTitle": "Kasanız kilitli",
+        "lockedText": "Kaydettiğiniz analizleri görmek için bir araçta ücretsiz giriş yapın.",
+        "backToTools": "Araçlara dön",
+        "devBadge": "Geliştirme aşamasında",
+        "devTitle": "Prificient paneli",
+        "devText": "Bu hesapları elle yapmak yerine mağazanızı bağlayıp net kârınızı tek ekranda göreceğiniz panel üzerinde çalışıyoruz. Hazır olduğunda bekleme listesindekilere haber vereceğiz.",
+        "devCta": "Bekleme listesine katıl",
+        "history": "Kayıtlı analizler",
+        "emptyTitle": "Henüz kayıt yok",
+        "emptyText": "Bir araçta sonucu kaydettiğinizde burada görünür.",
+        "discover": "Araçları keşfet",
+        "danger": "Kritik",
+        "warning": "Dikkat",
+        "success": "İyi",
+        "info": "Bilgi"
     }
 }

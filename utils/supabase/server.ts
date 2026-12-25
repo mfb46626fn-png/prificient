@@ -37,7 +37,6 @@ export async function createClient() {
       const ADMIN_EMAILS = ['can@prificient.com', 'info@prificient.com', 'mcanakarofficial@gmail.com']
       const isAdmin = realUser && (
         realUser.app_metadata?.role === 'prificient_admin' ||
-        realUser.user_metadata?.role === 'prificient_admin' ||
         (realUser.email && ADMIN_EMAILS.includes(realUser.email))
       )
 

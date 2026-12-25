@@ -24,12 +24,13 @@ export default async function AdminLayout({
 
     // Hardcoded MVP Admin Logic
     const isAdmin = user.app_metadata?.role === 'prificient_admin' ||
-        user.user_metadata?.role === 'prificient_admin' ||
         isExplicitAdmin;
 
     if (email === 'info@prificient.com') {
         // BYPASS: Explicitly allow this email
-    } else if (!isAdmin && !isImpersonating) {
+    } else if (!isAdmin) {
+        // Çerez kanıt sayılmaz: tarayıcıda elle eklenebilir. Bir kullanıcıyı görüntüleyen
+        // yönetici, panele dönmek için önce görüntülemeyi sonlandırır.
         redirect('/dashboard');
     }
 

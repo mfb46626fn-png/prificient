@@ -4,20 +4,24 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { createClient } from '@/utils/supabase/client'
 import type { User } from '@supabase/supabase-js'
 import { getAuditHistory, type FinancialAuditRecord } from '@/lib/tools/lobby'
-import { toolRegistry } from '@/lib/tools/registry'
+import { getToolMeta } from '@/lib/tools/catalog'
+import { Link } from '@/i18n/routing'
+import { useTranslations, useLocale } from 'next-intl'
 
-// Build slug → title map
-const toolTitleMap: Record<string, string> = {}
-toolRegistry.forEach((t) => { toolTitleMap[t.slug] = t.title })
-
-const levelConfig: Record<string, { label: string; color: string; dot: string }> = {
-    danger: { label: 'Kritik', color: 'text-red-400', dot: 'bg-red-500' },
-    warning: { label: 'Uyarı', color: 'text-amber-400', dot: 'bg-amber-500' },
-    success: { label: 'Stabil', color: 'text-emerald-400', dot: 'bg-emerald-500' },
+function useLevelConfig() {
+    const t = useTranslations('ToolsUserMenu')
+    return {
+        danger: { label: t('critical'), color: 'text-red-400', dot: 'bg-red-500' },
+        warning: { label: t('warning'), color: 'text-amber-400', dot: 'bg-amber-500' },
+        success: { label: t('stable'), color: 'text-emerald-400', dot: 'bg-emerald-500' },
+    }
 }
 
 export default function ToolsUserMenu() {
-    const supabase = createClient()
+    const t = useTranslations('ToolsUserMenu')
+    const locale = useLocale()
+    const levelConfig = useLevelConfig()
+    const [supabase] = useState(() => createClient())
     const [user, setUser] = useState<User | null>(null)
     const [displayName, setDisplayName] = useState<string>('')
     const [dropdownOpen, setDropdownOpen] = useState(false)
@@ -31,7 +35,7 @@ export default function ToolsUserMenu() {
                 setUser(data.user)
                 const name = data.user.user_metadata?.full_name
                     || data.user.email?.split('@')[0]
-                    || 'Kullanıcı'
+                    || t('defaultUser')
                 setDisplayName(name)
             }
         })
@@ -40,7 +44,7 @@ export default function ToolsUserMenu() {
             if (session?.user) {
                 const name = session.user.user_metadata?.full_name
                     || session.user.email?.split('@')[0]
-                    || 'Kullanıcı'
+                    || t('defaultUser')
                 setDisplayName(name)
             }
         })
@@ -81,7 +85,7 @@ export default function ToolsUserMenu() {
 
     const formatDate = (iso: string) => {
         const d = new Date(iso)
-        return d.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' })
+        return d.toLocaleDateString(locale === 'en' ? 'en-US' : 'tr-TR', { day: '2-digit', month: 'short' })
     }
 
     const toggleDropdown = () => {
@@ -113,7 +117,7 @@ export default function ToolsUserMenu() {
                             {displayName}
                         </span>
                         <span className="text-[9px] font-medium tracking-wider text-neutral-500 uppercase leading-tight">
-                            Analist
+                            {t('role')}
                         </span>
                     </div>
                     <svg className={`w-3.5 h-3.5 text-neutral-500 transition-transform hidden sm:block ${dropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -127,16 +131,16 @@ export default function ToolsUserMenu() {
 
                         {/* Header: Quick Links */}
                         <div className="px-4 py-3 border-b border-white/5 bg-white/[0.02] flex justify-between items-center">
-                            <span className="text-[10px] font-bold tracking-wider text-neutral-500 uppercase">Hızlı Erişim</span>
+                            <span className="text-[10px] font-bold tracking-wider text-neutral-500 uppercase">{t('quickAccess')}</span>
                             <div className="flex items-center gap-3">
-                                <a href="/tools-profile" className="text-[11px] font-medium text-neutral-300 hover:text-white transition-colors">Profil</a>
-                                <a href="/my-vault" className="text-[11px] font-medium text-neutral-300 hover:text-white transition-colors">Kasam</a>
+                                <Link href="/tools-profile" className="text-[11px] font-medium text-neutral-300 hover:text-white transition-colors">{t('profile')}</Link>
+                                <Link href="/my-vault" className="text-[11px] font-medium text-neutral-300 hover:text-white transition-colors">{t('vault')}</Link>
                             </div>
                         </div>
 
                         {/* Recent History Section */}
                         <div className="px-4 py-2 bg-transparent border-b border-white/5">
-                            <span className="text-[10px] font-bold tracking-wider text-neutral-500 uppercase">Son Analizler</span>
+                            <span className="text-[10px] font-bold tracking-wider text-neutral-500 uppercase">{t('recentAnalyses')}</span>
                         </div>
 
                         <div className="max-h-[300px] overflow-y-auto custom-scrollbar">
@@ -146,18 +150,18 @@ export default function ToolsUserMenu() {
                                 </div>
                             ) : history.length === 0 ? (
                                 <div className="p-6 text-center">
-                                    <p className="text-xs text-neutral-400 mb-2">Henüz analiz geçmişiniz yok.</p>
-                                    <a href="/tools-home" className="text-xs font-semibold text-white hover:underline">
-                                        Araçları Keşfet
-                                    </a>
+                                    <p className="text-xs text-neutral-400 mb-2">{t('noHistory')}</p>
+                                    <Link href="/" className="text-xs font-semibold text-white hover:underline">
+                                        {t('discoverTools')}
+                                    </Link>
                                 </div>
                             ) : (
                                 <div className="flex flex-col">
                                     {history.map((record) => {
-                                        const lc = levelConfig[record.severity_level] || levelConfig.success
-                                        const toolTitle = toolTitleMap[record.tool_slug] || record.tool_slug
+                                        const lc = levelConfig[record.severity_level as keyof typeof levelConfig] || levelConfig.success
+                                        const toolTitle = getToolMeta(record.tool_slug)?.title[locale === 'en' ? 'en' : 'tr'] ?? record.tool_slug
                                         return (
-                                            <a
+                                            <Link
                                                 key={record.id}
                                                 href={`/tools/${record.tool_slug}`}
                                                 className="flex items-center gap-3 px-4 py-3 hover:bg-white/5 transition-colors border-b border-white/5 last:border-0"
@@ -177,7 +181,7 @@ export default function ToolsUserMenu() {
                                                 <svg className="w-3.5 h-3.5 text-neutral-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                                                 </svg>
-                                            </a>
+                                            </Link>
                                         )
                                     })}
                                 </div>
@@ -187,13 +191,13 @@ export default function ToolsUserMenu() {
                         {/* Footer: See All & Logout */}
                         {history.length > 0 && (
                             <div className="border-t border-white/5">
-                                <a
-                                    href="/lobby"
+                                <Link
+                                    href="/my-vault"
                                     className="flex items-center justify-center py-2.5 text-[11px] font-semibold text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
                                     onClick={() => setDropdownOpen(false)}
                                 >
-                                    Tüm Analiz Geçmişi
-                                </a>
+                                    {t('allHistory')}
+                                </Link>
                             </div>
                         )}
                         <div className="border-t border-white/5 bg-black/20">
@@ -201,7 +205,7 @@ export default function ToolsUserMenu() {
                                 onClick={handleSignOut}
                                 className="w-full text-left px-4 py-3 text-[11px] font-semibold text-red-500/80 hover:text-red-400 hover:bg-red-500/10 transition-colors"
                             >
-                                Çıkış Yap
+                                {t('signOut')}
                             </button>
                         </div>
                     </div>

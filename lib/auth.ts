@@ -11,10 +11,9 @@ export async function isAdmin() {
     // Check 1: App Metadata Role
     if (user.app_metadata?.role === 'prificient_admin') return true;
 
-    // Check 2: User Metadata Role
-    if (user.user_metadata?.role === 'prificient_admin') return true;
+    // user_metadata bilerek kullanılmaz: kullanıcı onu kendisi değiştirebilir
 
-    // Check 3: Hardcoded Email Whitelist (MVP Check)
+    // Check 2: Hardcoded Email Whitelist (MVP Check)
     if (user.email && ADMIN_EMAILS.includes(user.email.toLowerCase())) return true;
 
     return false;

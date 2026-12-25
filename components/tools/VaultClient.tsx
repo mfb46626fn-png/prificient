@@ -1,254 +1,107 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { createClient } from '@/utils/supabase/client'
+import { useEffect, useState } from 'react'
 import type { User } from '@supabase/supabase-js'
+import { useLocale, useTranslations } from 'next-intl'
+import { AlertTriangle, CheckCircle2, ChevronRight, Info, Vault } from 'lucide-react'
+import { Link } from '@/i18n/routing'
+import { createClient } from '@/utils/supabase/client'
 import { getAuditHistory, type FinancialAuditRecord } from '@/lib/tools/lobby'
-import { toolRegistry } from '@/lib/tools/registry'
-import { ArrowLeft, ShieldCheck, AlertCircle, CheckCircle2, Info, ChevronRight } from 'lucide-react'
+import { getToolMeta } from '@/lib/tools/catalog'
+import { asLang, pageUrl, SITE_URL } from '@/lib/seo'
 
-const toolTitleMap: Record<string, string> = {}
-toolRegistry.forEach((t) => { toolTitleMap[t.slug] = t.title })
+const LEVEL = {
+    danger: { icon: AlertTriangle, color: 'text-red-400' },
+    warning: { icon: Info, color: 'text-amber-400' },
+    success: { icon: CheckCircle2, color: 'text-emerald-400' },
+    info: { icon: Info, color: 'text-neutral-400' },
+}
+type Level = keyof typeof LEVEL
 
 export default function VaultClient() {
-    const supabase = createClient()
+    const t = useTranslations('Vault')
+    const lang = asLang(useLocale())
+    const [supabase] = useState(() => createClient())
     const [user, setUser] = useState<User | null>(null)
     const [history, setHistory] = useState<FinancialAuditRecord[]>([])
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
-        let isMounted = true
-
-        const fetchUserAndHistory = async () => {
+        let active = true
+        const load = async () => {
             const { data: { session } } = await supabase.auth.getSession()
-            if (!session?.user) {
-                if (isMounted) setLoading(false)
-                return
+            if (session?.user) {
+                const records = await getAuditHistory(supabase, session.user.id, 50)
+                if (active) { setUser(session.user); setHistory(records) }
             }
-
-            if (isMounted) setUser(session.user)
-
-            const h = await getAuditHistory(supabase, session.user.id, 50)
-            if (isMounted) {
-                setHistory(h)
-                setLoading(false)
-            }
+            if (active) setLoading(false)
         }
-
-        fetchUserAndHistory()
-
-        return () => { isMounted = false }
+        load().catch(() => { if (active) setLoading(false) })
+        return () => { active = false }
     }, [supabase])
 
-    // Generate dynamic profiles based on history
-    const generateProfiles = () => {
-        const tags = new Set<string>()
-        let totalDanger = 0
-
-        history.forEach(audit => {
-            // Check for ROAS focus
-            if (audit.tool_slug.includes('roas') || audit.tool_slug.includes('ads')) {
-                tags.add('Trafik & Reklam Odaklı')
-            }
-
-            // Check for high return rates (assuming keys like returnRate, iadeOrani etc)
-            const returns = parseFloat(audit.inputs['returnRate'] || audit.inputs['iadeOrani'] || audit.inputs['iade'] || '0')
-            if (returns >= 15) {
-                tags.add('Yüksek İade Riskli')
-            }
-
-            // Check for danger severity
-            if (audit.severity_level === 'danger') {
-                totalDanger++
-            }
-        })
-
-        if (totalDanger >= 2) {
-            tags.add('Kritik Kâr Erimesi Bölgesinde')
-        } else if (history.length > 0 && totalDanger === 0) {
-            tags.add('Stabil Kârlılık')
-        }
-
-        if (tags.size === 0) {
-            tags.add('Yeni Analist')
-        }
-
-        return Array.from(tags)
-    }
-
-    const profiles = generateProfiles()
-
     if (loading) {
-        return (
-            <div className="min-h-screen bg-[#050505] flex items-center justify-center p-6">
-                <div className="w-8 h-8 border-4 border-white/10 border-t-white rounded-full animate-spin" />
-            </div>
-        )
+        return <div className="min-h-[60vh] flex items-center justify-center"><div className="w-8 h-8 border-4 border-white/10 border-t-white rounded-full animate-spin" /></div>
     }
+
+    const button = 'inline-block px-6 py-3 bg-white text-black text-sm font-semibold rounded-xl hover:bg-neutral-200 transition-colors'
 
     if (!user) {
         return (
-            <div className="min-h-screen bg-[#050505] flex flex-col items-center justify-center p-6 text-center">
-                <ShieldCheck className="w-16 h-16 text-white/20 mb-4" />
-                <h1 className="text-2xl font-bold text-white mb-2">Finansal Kasanız Kilitli</h1>
-                <p className="text-neutral-400 mb-6 max-w-sm">
-                    Geçmiş analizlerinizi ve profilinizi görmek için lütfen giriş yapın.
-                </p>
-                <a href="/tools-home" className="px-6 py-3 bg-white text-black font-semibold rounded-xl hover:bg-neutral-200 transition-colors">
-                    Araçlara Dön
-                </a>
+            <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center">
+                <Vault className="w-12 h-12 text-neutral-500 mb-5" aria-hidden="true" />
+                <h1 className="text-2xl font-bold text-white mb-2">{t('lockedTitle')}</h1>
+                <p className="text-neutral-400 mb-6 max-w-sm">{t('lockedText')}</p>
+                <Link href="/" className={button}>{t('backToTools')}</Link>
             </div>
         )
     }
 
-    const formatDate = (dateString: string) => {
-        const date = new Date(dateString)
-        return date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
-    }
-
-    const getSeverityDetails = (severity: string) => {
-        switch (severity) {
-            case 'danger': return { icon: AlertCircle, color: 'text-red-400', bg: 'bg-red-500/10', label: 'Kritik Risk' }
-            case 'warning': return { icon: Info, color: 'text-amber-400', bg: 'bg-amber-500/10', label: 'Potansiyel Risk' }
-            case 'success': return { icon: CheckCircle2, color: 'text-emerald-400', bg: 'bg-emerald-500/10', label: 'Stabil' }
-            default: return { icon: Info, color: 'text-neutral-400', bg: 'bg-white/5', label: 'Bilgi' }
-        }
-    }
-
     return (
-        <div className="min-h-screen bg-[#050505] pb-24">
-            {/* Header */}
-            <header className="bg-[#050505]/80 backdrop-blur-md border-b border-white/5 sticky top-0 z-20">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-4">
-                    <a href="/tools-home" className="p-2 -ml-2 text-neutral-400 hover:text-white transition-colors rounded-lg hover:bg-white/5">
-                        <ArrowLeft className="w-5 h-5" />
-                    </a>
-                    <div className="flex items-center gap-2">
-                        <ShieldCheck className="w-5 h-5 text-white" />
-                        <h1 className="text-lg font-bold text-white">Kasam</h1>
+        <div className="max-w-4xl mx-auto px-5 sm:px-6 pt-10 pb-24">
+            <h1 className="text-3xl font-bold tracking-tight text-white">{t('title')}</h1>
+            <p className="mt-2 text-sm text-neutral-400">{user.email}</p>
+
+            <section className="mt-10">
+                <h2 className="text-lg font-semibold text-white mb-4">{t('history')}</h2>
+                {history.length === 0 ? (
+                    <div className="rounded-2xl border border-white/10 p-10 text-center">
+                        <p className="font-semibold text-white">{t('emptyTitle')}</p>
+                        <p className="mt-1 mb-6 text-sm text-neutral-400">{t('emptyText')}</p>
+                        <Link href="/" className={button}>{t('discover')}</Link>
                     </div>
-                </div>
-            </header>
+                ) : (
+                    <ul className="divide-y divide-white/10 border-y border-white/10">
+                        {history.map((audit) => {
+                            const level: Level = audit.severity_level in LEVEL ? (audit.severity_level as Level) : 'info'
+                            const Icon = LEVEL[level].icon
+                            const query = new URLSearchParams(audit.inputs ?? {}).toString()
+                            return (
+                                <li key={audit.id}>
+                                    <Link href={`/tools/${audit.tool_slug}${query ? `?${query}` : ''}`} className="group flex items-center gap-4 py-4 hover:bg-white/[0.03] transition-colors">
+                                        <Icon className={`w-5 h-5 shrink-0 ${LEVEL[level].color}`} aria-hidden="true" />
+                                        <span className="min-w-0 flex-1">
+                                            <span className="block font-medium text-white">{getToolMeta(audit.tool_slug)?.title[lang] ?? audit.tool_slug}</span>
+                                            <span className="block text-sm text-neutral-400 truncate">
+                                                <span className={LEVEL[level].color}>{t(level)}</span>{audit.insight_title ? `: ${audit.insight_title}` : ''}
+                                            </span>
+                                        </span>
+                                        <span className="hidden sm:block text-sm text-neutral-500">{new Date(audit.created_at).toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                                        <ChevronRight className="w-4 h-4 text-neutral-500 group-hover:text-white" aria-hidden="true" />
+                                    </Link>
+                                </li>
+                            )
+                        })}
+                    </ul>
+                )}
+            </section>
 
-            <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-8">
-
-                {/* Profile Tags Section */}
-                <section>
-                    <h2 className="text-sm font-bold text-white uppercase tracking-wider mb-4">Prificient Profiliniz</h2>
-                    <div className="bg-[#0A0A0A] rounded-2xl border border-white/10 p-6 sm:p-8">
-                        <div className="flex items-start gap-4 mb-6">
-                            <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-                                <span className="text-xl font-bold text-white">
-                                    {(user.user_metadata?.full_name || user.email || 'K').charAt(0).toUpperCase()}
-                                </span>
-                            </div>
-                            <div>
-                                <h3 className="text-lg font-bold text-white">{user.user_metadata?.full_name || user.email?.split('@')[0] || 'Kullanıcı'}</h3>
-                                <p className="text-sm text-neutral-400">{user.email}</p>
-                            </div>
-                        </div>
-
-                        <div className="flex flex-wrap gap-2">
-                            {profiles.map((profile, i) => (
-                                <span key={i} className="px-3 py-1.5 bg-white/5 text-slate-300 text-sm font-medium rounded-lg border border-white/10">
-                                    {profile}
-                                </span>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
-                {/* Silent Nurture Soft CTA */}
-                <section>
-                    <div className="relative overflow-hidden rounded-2xl bg-[#0A0A0A] p-6 sm:p-8 border border-white/10 shadow-xl">
-                        <div className="relative z-10">
-                            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-[10px] font-bold text-white uppercase tracking-wider mb-4">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                                Geliştirme Aşamasında
-                            </div>
-                            <h2 className="text-xl sm:text-2xl font-bold text-white mb-3">Prificient İşletim Sistemi</h2>
-                            <p className="text-sm sm:text-base text-neutral-400 leading-relaxed max-w-2xl mb-6">
-                                Bu hesaplamaları her gün manuel yapmak yerine; mağazanızı API ile bağlayıp,
-                                anlık sızıntıları saniyesinde tespit edeceğiniz tam sürüm için tetikte kalın.
-                                Kasanızdaki veriler, size en uygun özellikleri sunmamıza yardımcı oluyor.
-                            </p>
-                            <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 text-white text-sm font-medium rounded-xl border border-white/10 shadow-inner">
-                                <ShieldCheck className="w-4 h-4 text-white" />
-                                Profiliniz Erken Erişim İçin İşaretlendi
-                            </div>
-                        </div>
-                        {/* Decorative background elements */}
-                        <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/3 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
-                    </div>
-                </section>
-
-                {/* Audit History */}
-                <section>
-                    <h2 className="text-sm font-bold text-white uppercase tracking-wider mb-4">Finansal Sicilim</h2>
-
-                    {history.length === 0 ? (
-                        <div className="bg-[#0A0A0A] rounded-2xl border border-white/10 border-dashed p-12 text-center">
-                            <div className="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4 border border-white/5">
-                                <ShieldCheck className="w-6 h-6 text-neutral-500" />
-                            </div>
-                            <h3 className="text-base font-semibold text-white mb-1">Henüz Siciliniz Boş</h3>
-                            <p className="text-sm text-neutral-400 mb-4">Kâr hesaplama araçlarımızı kullanarak ilk izinizi bırakın.</p>
-                            <a href="/tools-home" className="inline-block px-5 py-2.5 bg-white/10 text-white font-semibold text-sm rounded-xl hover:bg-white/20 transition-colors border border-white/20">
-                                Araçları Keşfet
-                            </a>
-                        </div>
-                    ) : (
-                        <div className="space-y-3">
-                            {history.map((audit) => {
-                                const details = getSeverityDetails(audit.severity_level)
-                                const Icon = details.icon
-                                const toolTitle = toolTitleMap[audit.tool_slug] || audit.tool_slug
-
-                                // Create a query string from inputs to pre-fill the tool when clicked
-                                const params = new URLSearchParams()
-                                Object.entries(audit.inputs).forEach(([k, v]) => params.append(k, v))
-                                const href = `/tools/${audit.tool_slug}?${params.toString()}`
-
-                                return (
-                                    <a
-                                        key={audit.id}
-                                        href={href}
-                                        className="group block bg-[#0A0A0A] rounded-2xl border border-white/5 p-4 sm:p-5 hover:border-white/20 hover:bg-white/[0.04] transition-all"
-                                    >
-                                        <div className="flex items-start gap-4">
-                                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${details.bg} border border-white/5`}>
-                                                <Icon className={`w-5 h-5 ${details.color}`} />
-                                            </div>
-                                            <div className="flex-1 min-w-0">
-                                                <div className="flex items-center gap-2 mb-1">
-                                                    <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider">
-                                                        {formatDate(audit.created_at)}
-                                                    </span>
-                                                    <span className="w-1 h-1 rounded-full bg-white/20" />
-                                                    <span className={`text-[10px] items-center gap-1 font-bold ${details.color} uppercase tracking-wider hidden sm:flex`}>
-                                                        {details.label}
-                                                    </span>
-                                                </div>
-                                                <h3 className="text-base font-bold text-white mb-1 group-hover:text-white transition-colors">
-                                                    {toolTitle} Analizi
-                                                </h3>
-                                                {audit.insight_title && (
-                                                    <p className="text-sm text-neutral-400 truncate">
-                                                        Teşhis: {audit.insight_title}
-                                                    </p>
-                                                )}
-                                            </div>
-                                            <div className="shrink-0 flex items-center self-center pl-2">
-                                                <ChevronRight className="w-5 h-5 text-neutral-500 group-hover:text-white group-hover:translate-x-1 transition-all" />
-                                            </div>
-                                        </div>
-                                    </a>
-                                )
-                            })}
-                        </div>
-                    )}
-                </section>
-            </main>
+            <section className="mt-14 rounded-2xl border border-white/10 bg-[#0A0A0A] p-7">
+                <p className="text-xs text-amber-400">{t('devBadge')}</p>
+                <h2 className="mt-1 text-lg font-semibold text-white">{t('devTitle')}</h2>
+                <p className="mt-2 text-sm text-neutral-400 leading-relaxed">{t('devText')}</p>
+                <a href={`${pageUrl(SITE_URL, lang)}#waitlist`} className="mt-4 inline-block text-sm font-semibold text-white underline underline-offset-4">{t('devCta')}</a>
+            </section>
         </div>
     )
 }

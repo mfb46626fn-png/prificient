@@ -16,7 +16,6 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         const { message } = body;
 
         const isAdmin = user.app_metadata?.role === 'prificient_admin' ||
-            user.user_metadata?.role === 'prificient_admin' ||
             ['can@prificient.com', 'info@prificient.com', 'mcanakarofficial@gmail.com'].includes(user.email || '');
 
         await SupportService.replyToTicket({

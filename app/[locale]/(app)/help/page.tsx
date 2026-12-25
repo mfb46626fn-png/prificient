@@ -4,12 +4,17 @@ import { getHelpCategories } from '@/lib/mdx'
 import { Rocket, FileText, CreditCard, Shield, ArrowRight, BookOpen } from 'lucide-react'
 import Link from 'next/link'
 import { Metadata } from 'next'
+import { SITE_URL, TOOLS_URL } from '@/lib/seo'
 import HelpSearchClient from './HelpSearchClient'
 
 export const metadata: Metadata = {
     title: 'Yardım Merkezi | Prificient',
     description: 'Prificient kullanım rehberleri, sık sorulan sorular ve teknik dokümanlar.',
+    alternates: { canonical: `${SITE_URL}/help` },
+    robots: { index: true, follow: true },
     openGraph: {
+        url: `${SITE_URL}/help`,
+        images: [`${TOOLS_URL}/og/tr/marketing.png`],
         title: 'Yardım Merkezi | Prificient',
         description: 'Hesap kurulumu, veri yönetimi ve entegrasyonlar hakkında her şey.',
     }

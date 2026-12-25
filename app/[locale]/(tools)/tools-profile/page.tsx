@@ -30,7 +30,7 @@ export default function ProfilePage() {
                 setFullName(name)
                 setEmail(session.user.email || '')
             } else {
-                window.location.href = '/tools-home' // Redirect if not logged in
+                window.location.href = '/'
             }
             setLoading(false)
         }

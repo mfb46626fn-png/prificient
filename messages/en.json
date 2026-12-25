@@ -1,107 +1,258 @@
 {
     "MarketingHome": {
         "hero": {
-            "badge": "Challenging the Status Quo",
-            "headline": "Growing Revenue is Not Enough in E-Commerce.",
-            "description": "Don't just see what sells well, <white>see what's draining your budget instantly.</white> Quickly eliminate stock that generates empty revenue. Shipping differences per sale, return waste, currency fluctuations, and marketplace penalties... <white>Catch hidden commissions on a single screen</white> and secure your profitability. Shopify, Amazon, Etsy, Trendyol. Get rid of fragmented reporting screens. <white>Your whole operation will merge into a single 'True Profit' ledger.</white>",
-            "ctaPrimary": "Request Early Access",
-            "ctaSecondary": "Discover Free Profit Tools"
+            "badge": "In Development",
+            "headline": "See real profit in e-commerce, not vanity revenue.",
+            "description": "Gross sales only reflect revenue, while true net profit appears after deducting returns, shipping, commissions, and currency differences. Prificient is being developed as a unified financial dashboard to show this on a single screen.",
+            "emailPlaceholder": "Enter your work email",
+            "ctaPrimary": "Join the Waitlist",
+            "ctaSecondary": "Try Free Tools"
         },
-        "illusion": {
-            "headlineLine1": "Overlooked Metrics Have",
-            "headlineLine2": "A Cost.",
-            "description": "A high ROAS or record revenue does not always mean profitability. When returns, shipping brackets, hidden commissions, and currency differences combine, the picture can change. We take these complex data points and present you with the pure and clear 'Net Profit' reality.",
+        "why": {
+            "badge": "Why Is This Needed?",
+            "headline": "How Overlooked Costs Silently Drain Your Profit",
+            "description": "The biggest obstacle to e-commerce profitability is hidden deductions scattered across reports and invoices.",
             "card1": {
                 "title": "The Gross Revenue Trap",
-                "description": "Shopify tells you that you sold $50,000 today. It <highlight>never accounts for</highlight> returns, shipping brackets, warehousing expenses, and payment infrastructure deductions. You only realize at the end of the month that this revenue was just an illusion."
+                "description": "Store dashboards show total sales without clearly deducting returns, shipping tiers, and gateway fees. True profitability only becomes visible once every hidden deduction is accounted for."
             },
             "card2": {
-                "title": "The ROAS Lie",
-                "description": "Your ad panel might show a 4.0 ROAS. But when returns from that sale, promo codes, and platform fees are deducted, that ad campaign is <danger>actually operating at a loss.</danger> Meta wants you to spend, not profit."
+                "title": "The ROAS Misconception",
+                "description": "A high ad ROAS can be deceptive once returns and platform fees take their toll. Prificient aims to measure the true bottom-line impact of your ad spend on net profit rather than top-line revenue."
             },
             "card3": {
-                "title": "Silent Bleeding",
-                "description": "When the end of the month arrives, the high revenue on the screen doesn't match the cash in your pocket. Because you don't need a \"reporting tool\", you need a <highlight>digital CFO</highlight> working in the background."
+                "title": "Silent Margin Bleeding",
+                "description": "At month-end, the actual cash in your bank often conflicts with the expected profit on paper. Small unnoticed operational costs accumulate over time and quietly erode your margins."
             }
         },
-        "vision": {
-            "badge": "Prificient Vision",
-            "headline": "This is How Your Operating System Should Work.",
-            "title": "See Everything From One Screen",
-            "description": "No matter how long our development process takes, our vision is clear: <white>Shopify, Amazon, Etsy, Trendyol and Hepsiburada.</white> Whichever platform you sell on, Prificient will be your single financial truth. We are laying the foundations now, connecting the entire ecosystem very soon.",
-            "comingSoon": "Coming Soon"
+        "roadmap": {
+            "badge": "Roadmap",
+            "headline": "Planned Features",
+            "description": "We are working to unite the major e-commerce sales channels into a single net profit dashboard.",
+            "statusPlanned": "Planned",
+            "integrationsTitle": "Store & Marketplace Integrations",
+            "platformDesc": {
+                "store": "Online store",
+                "marketplace": "Marketplace sales",
+                "amazon": "FBA and FBM",
+                "global": "Global sales"
+            },
+            "note": "* Integrations will go live one by one as development progresses."
         },
-        "beta": {
-            "badge": "Early Access",
-            "headlineLine1": "We Are Building Together:",
-            "headlineLine2": "Closed Beta Process",
-            "card1": {
-                "title": "Limited Quota",
-                "description": "To maintain system stability and offer maximum value to each user, we are currently only admitting approved, a limited number of stores."
+        "toolsSection": {
+            "badge": "What Can You Use Right Now?",
+            "headline": "Our Free Financial Calculators Are Live",
+            "description": "While our main platform is under development, you can test and optimize your unit economics today with our free calculators.",
+            "viewAll": "Explore All Tools",
+            "tool1": {
+                "title": "Trendyol Net Profit & Shipping Calculator",
+                "description": "Calculate unit net profit by accounting for commission brackets, logistics fees, and VAT."
             },
-            "card2": {
-                "title": "One-on-One Onboarding",
-                "description": "When accepted, we don't leave you alone. We do the system setup and your first financial reading together."
+            "tool2": {
+                "title": "True Net Profit Simulator",
+                "description": "Simulate and test net profit margins across varied return, cost, and sales scenarios."
             },
-            "card3": {
-                "title": "Continuous Communication",
-                "description": "You are our first partners. We will shape the features based on your feedback and your needs."
+            "tool3": {
+                "title": "ROAS Calculator",
+                "description": "Analyze break-even and target profit milestones for your paid marketing campaigns."
             },
-            "form": {
-                "badge": "Early Access",
-                "title": "Application Form",
-                "description": "Join the closed beta review process by filling out the details completely."
+            "tool4": {
+                "title": "Break-Even ROAS",
+                "description": "Find the minimum ROAS your campaigns must hit to protect against operating at a loss."
+            },
+            "calculate": "Calculate for free",
+            "tags": {
+                "t1": "Trendyol / Marketplace",
+                "t2": "General finance",
+                "t3": "Marketing and ads",
+                "t4": "Break-even"
             }
+        },
+        "waitlist": {
+            "badge": "Waitlist",
+            "title": "Be the First to Know",
+            "description": "Leave your email to stay updated on our development journey and receive early access when we launch.",
+            "emailLabel": "Email Address",
+            "emailPlaceholder": "name@company.com",
+            "platformLabel": "Primary Sales Platform (Optional)",
+            "platformPlaceholder": "Select platform...",
+            "platformOptions": {
+                "trendyol": "Trendyol",
+                "hepsiburada": "Hepsiburada",
+                "shopify": "Shopify",
+                "amazon": "Amazon",
+                "etsy": "Etsy",
+                "other": "Other"
+            },
+            "orderVolumeLabel": "Monthly Order Volume (Optional)",
+            "orderVolumePlaceholder": "Select volume...",
+            "consentText": "I agree to the processing of my personal data under the Privacy Policy.",
+            "submitButton": "Join the Waitlist",
+            "submitting": "Joining...",
+            "successTitle": "Thank you, you have been added to the list.",
+            "successDescription": "Our product is currently under development. We will contact you once new updates and initial access become available.",
+            "alreadyRegisteredTitle": "You are already on the list.",
+            "alreadyRegisteredDescription": "This email address was previously added to our waitlist. We will keep you updated.",
+            "consentBefore": "I agree to the processing of my personal data under the",
+            "consentLink": "Privacy Policy",
+            "consentAfter": "",
+            "ordersPerMonth": "orders / month",
+            "tryTools": "Meanwhile you can use our free calculators.",
+            "toolsLink": "Explore the tools",
+            "genericError": "Something went wrong. Please try again."
         }
     },
     "GlobalHeader": {
-        "vision": "Our Vision",
-        "illusion": "What Do We Solve?",
+        "why": "Why Needed?",
+        "roadmap": "Planned",
         "tools": "Free Tools",
-        "cta": "Closed Beta Application"
+        "cta": "Join Waitlist",
+        "free": "Free",
+        "navLabel": "Main menu"
     },
     "GlobalFooter": {
-        "headline": "The Financial Future of E-Commerce",
+        "headline": "Real Net Profit Dashboard for E-Commerce",
+        "subline": "Our product is in development. You can use our free calculation tools to optimize costs right now.",
         "categories": {
             "tools": "Free Tools",
             "prificient": "Prificient",
             "legal": "Legal"
         },
         "links": {
-            "roas": "ROAS Reality Check",
-            "profit": "Net Profit Simulator",
-            "shipping": "Shipping Bracket Loss",
-            "allTools": "All Tools &rarr;",
-            "vision": "Vision Manifesto",
-            "beta": "Closed Beta Process",
-            "contact": "Contact Us",
+            "roas": "ROAS Calculator",
+            "profit": "Net Profit Calculator",
+            "trendyol": "Trendyol Profit Calculator",
+            "breakEven": "Break-Even ROAS",
+            "allTools": "All tools →",
+            "why": "Why Needed?",
+            "roadmap": "Roadmap",
+            "waitlist": "Waitlist",
+            "contact": "destek@prificient.com",
             "privacy": "Privacy Policy",
             "terms": "Terms of Service",
             "cookie": "Cookie Policy"
         },
         "rights": "All rights reserved."
     },
-    "ToolsHeader": {
-        "tools": "Tools"
-    },
     "ToolsHome": {
-        "badge": "Free Tools",
-        "title": "Which area of e-commerce are you in?",
-        "description": "Calculate your profit with real data. Choose your platform, discover tools tailored to you.",
+        "title": "Free E-Commerce Calculators",
+        "description": "See what is left after commission, shipping, VAT, returns and ads. {count} tools, current rates. No sign-up needed to calculate.",
+        "searchLabel": "Search tools",
+        "searchPlaceholder": "Search tools: commission, ROAS, returns...",
+        "platformLabel": "Filter by platform",
         "filters": {
             "all": "All",
-            "global": "Shopify / Global",
+            "trendyol": "Trendyol",
+            "hepsiburada": "Hepsiburada",
             "amazon": "Amazon",
-            "trendyolDb": "Trendyol & HB",
-            "etsy": "Etsy"
+            "etsy": "Etsy",
+            "shopify": "Own store / Shopify"
         },
-        "showing": "{count} TOOLS SHOWING",
-        "start": "Get Started",
-        "new": "NEW",
+        "count": "{count, plural, one {# tool} other {# tools}}",
+        "empty": "No tool matches this search.",
+        "clear": "Clear search",
+        "aboutTitle": "What are the calculations based on?",
+        "aboutText": "Marketplace commissions, shipping tariffs and payment rates come from documents published by the platforms and from current compilations; every tool page shows its formula, a worked example and sources. Rates were last updated on {date}.",
+        "startTitle": "Where to start",
+        "start1": "If you sell on a marketplace, check your net profit per order first:",
+        "start2": "If you run ads for your own store, find the point where you stop losing money:",
+        "start3": "If you do not know what is left at month end:",
         "cta": {
-            "title": "Do You Want More?",
-            "description": "Manage all your e-commerce financial data from a single dashboard with Prificient.",
-            "button": "Request Early Access"
+            "title": "Stop doing this by hand every day",
+            "description": "Prificient will show your store's net profit on one dashboard. It is in development and you can join the waitlist.",
+            "button": "Join the waitlist"
         }
+    },
+    "ToolsUserMenu": {
+        "role": "Analyst",
+        "quickAccess": "Quick Access",
+        "profile": "Profile",
+        "vault": "My Vault",
+        "recentAnalyses": "Recent Analyses",
+        "noHistory": "No analysis history yet.",
+        "discoverTools": "Discover Tools",
+        "allHistory": "All Analysis History",
+        "signOut": "Sign Out",
+        "defaultUser": "User",
+        "critical": "Critical",
+        "warning": "Warning",
+        "stable": "Stable"
+    },
+    "Calculator": {
+        "enterData": "Your details",
+        "exampleNote": "The fields hold example values. Type your own values and the result updates instantly.",
+        "reset": "Reset example",
+        "seeResults": "See the result",
+        "results": "Results",
+        "copy": "Copy",
+        "copied": "Copied",
+        "analysisLabel": "Prificient analysis",
+        "recommendation": "What to do",
+        "lockedTitle": "See what this result means",
+        "lockedText": "Sign in for free to unlock the explanation, a recommendation and the values below.",
+        "lockedItem": "Personal explanation and advice",
+        "saveToVault": "Save to my vault",
+        "saving": "Saving...",
+        "savedToVault": "Saved to vault",
+        "saveError": "Could not save, please try again",
+        "downloadPdf": "Download PDF report",
+        "preparing": "Preparing...",
+        "pdfError": "Could not create the PDF, please try again",
+        "googleLogin": "Sign in with Google",
+        "waitingTab": "Sign in on the new tab. This page updates by itself.",
+        "emailLogin": "Sign in with email",
+        "emailPlaceholder": "name@email.com",
+        "emailLabel": "Email address",
+        "codeLabel": "8-digit code",
+        "send": "Send",
+        "otpSent": "We sent an 8-digit code to {email}.",
+        "sendError": "Could not send the code. Check the address and try again.",
+        "verify": "Verify",
+        "useOtherEmail": "Use a different email",
+        "freeNote": "Free. No card required.",
+        "invalidCode": "Invalid or expired code."
+    },
+    "ToolsFooter": {
+        "home": "prificient.com",
+        "privacy": "Privacy Policy",
+        "terms": "Terms of Service",
+        "contact": "Contact",
+        "otherLanguage": "Türkçe"
+    },
+    "History": {
+        "title": "Your past calculations",
+        "loading": "Loading..."
+    },
+    "ToolPage": {
+        "home": "Tools",
+        "breadcrumb": "Breadcrumb",
+        "updated": "Last updated: {date}",
+        "formula": "How is it calculated?",
+        "example": "Worked example",
+        "exampleText": "With the values below the tool returns these results:",
+        "inputs": "Input",
+        "outputs": "Result",
+        "faq": "Frequently asked questions",
+        "sources": "Sources",
+        "sourcesNote": "Rates change over time. Check the current values in your own dashboard before deciding. This page is not financial or legal advice.",
+        "related": "Use it together with"
+    },
+    "Vault": {
+        "title": "My vault",
+        "lockedTitle": "Your vault is locked",
+        "lockedText": "Sign in for free on any tool page to see your saved analyses.",
+        "backToTools": "Back to tools",
+        "devBadge": "In development",
+        "devTitle": "Prificient dashboard",
+        "devText": "We are building a dashboard that connects to your store and shows net profit on one screen, so you do not have to do this by hand. We will email the waitlist when it is ready.",
+        "devCta": "Join the waitlist",
+        "history": "Saved analyses",
+        "emptyTitle": "Nothing saved yet",
+        "emptyText": "Results you save on a tool page appear here.",
+        "discover": "Discover tools",
+        "danger": "Critical",
+        "warning": "Caution",
+        "success": "Good",
+        "info": "Info"
     }
 }

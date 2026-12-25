@@ -1,10 +1,11 @@
 import LandingHeader from '@/components/LandingHeader'
 import LandingFooter from '@/components/LandingFooter'
-import { getPostBySlug, getPostSlugs, extractHeadings } from '@/lib/mdx'
+import { getPostBySlug, getPostSlugs, extractHeadings, isoDate } from '@/lib/mdx'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import { Calendar, Clock, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { Metadata } from 'next'
+import { SITE_URL, TOOLS_URL } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 
 interface Props {
@@ -28,11 +29,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: `${post.frontmatter.title} | Prificient Blog`,
         description: post.frontmatter.excerpt,
         authors: [{ name: post.frontmatter.author }],
+        alternates: { canonical: `${SITE_URL}/blog/${slug}` },
+        robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
         openGraph: {
+            url: `${SITE_URL}/blog/${slug}`,
+            siteName: 'Prificient',
+            locale: 'tr_TR',
+            images: [`${TOOLS_URL}/og/tr/marketing.png`],
             title: post.frontmatter.title,
             description: post.frontmatter.excerpt,
             type: 'article',
-            publishedTime: post.frontmatter.date,
+            publishedTime: isoDate(post.frontmatter.date),
             authors: [post.frontmatter.author],
         },
         twitter: {
@@ -54,7 +61,9 @@ function ArticleSchema({ post, slug }: { post: NonNullable<ReturnType<typeof get
             '@type': 'Person',
             name: post.frontmatter.author,
         },
-        datePublished: post.frontmatter.date,
+        datePublished: isoDate(post.frontmatter.date),
+        image: `${TOOLS_URL}/og/tr/marketing.png`,
+        inLanguage: 'tr',
         publisher: {
             '@type': 'Organization',
             name: 'Prificient',

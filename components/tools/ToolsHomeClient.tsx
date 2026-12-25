@@ -1,170 +1,89 @@
 'use client'
 
-import { useState, useMemo } from 'react'
-import Link from 'next/link'
-import { toolRegistry } from '@/lib/tools/registry'
-import type { PlatformType } from '@/lib/tools/types'
-import { useTranslations } from 'next-intl'
+import { useMemo, useState } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
+import { ArrowRight, Search } from 'lucide-react'
+import { Link } from '@/i18n/routing'
+import { CATEGORIES, TOOLS } from '@/lib/tools/catalog'
+import type { Lang, PlatformType } from '@/lib/tools/types'
+import ToolIcon from './ToolIcon'
 
-const colorMap: Record<string, { bg: string; border: string; text: string; badge: string }> = {
-    // Override previously colored icons with true dark neutral styles
-    default: { bg: 'bg-white/5', border: 'border-white/10', text: 'text-white', badge: 'bg-white/10 text-white' }
-}
+const FILTERS = ['all', 'trendyol', 'hepsiburada', 'amazon', 'etsy', 'shopify'] as const
+type Filter = (typeof FILTERS)[number]
 
-const categoryLabels: Record<string, string> = {
-    finance: 'Finans',
-    marketing: 'Pazarlama',
-    operations: 'Operasyon',
-    utility: 'Araç',
-}
-
-const platformLabels: Record<string, string> = {
-    amazon: 'Amazon',
-    shopify: 'Shopify',
-    trendyol: 'Trendyol',
-    hepsiburada: 'Hepsiburada',
-    etsy: 'Etsy',
-    global: 'Global',
-}
-
-const platformFilters = [
-    { id: 'all', translationKey: 'all', icon: '🌍' },
-    { id: 'global', translationKey: 'global', icon: '🛒' },
-    { id: 'amazon', translationKey: 'amazon', icon: '📦' },
-    { id: 'trendyol-hb', translationKey: 'trendyolDb', icon: '🛍️' },
-    { id: 'etsy', translationKey: 'etsy', icon: '🎨' },
-]
+/** Türkçe karakter ve büyük-küçük harf farkını yok sayar: "kar" → "kâr" */
+const fold = (s: string) => s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i')
 
 export default function ToolsHomeClient() {
     const t = useTranslations('ToolsHome')
-    const [activeFilter, setActiveFilter] = useState('all')
+    const lang = useLocale() as Lang
+    const [filter, setFilter] = useState<Filter>('all')
+    const [query, setQuery] = useState('')
 
-    const filteredTools = useMemo(() => {
-        if (activeFilter === 'all') return toolRegistry
-        if (activeFilter === 'trendyol-hb') {
-            return toolRegistry.filter((t) =>
-                t.platforms.includes('trendyol') || t.platforms.includes('hepsiburada')
-            )
-        }
-        return toolRegistry.filter((t) =>
-            t.platforms.includes(activeFilter as PlatformType)
-        )
-    }, [activeFilter])
+    const matches = useMemo(() => {
+        const words = fold(query).split(/\s+/).filter(Boolean)
+        return TOOLS.filter((tool) => {
+            if (filter !== 'all' && !tool.platforms.includes(filter as PlatformType)) return false
+            const text = fold(`${tool.title.tr} ${tool.title.en} ${tool.description[lang]} ${tool.slug}`)
+            return words.every((w) => text.includes(w))
+        })
+    }, [filter, query, lang])
 
     return (
-        <div className="py-16 px-6">
-            <div className="max-w-4xl mx-auto">
-                {/* Header */}
-                <div className="text-center mb-10">
-                    <p className="text-xs font-bold tracking-[0.2em] uppercase text-neutral-500 mb-3">
-                        {t('badge')}
-                    </p>
-                    <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">
-                        {t('title')}
-                    </h1>
-                    <p className="text-base text-neutral-400 max-w-xl mx-auto">
-                        {t('description')}
-                    </p>
+        <div>
+            <div className="sm:flex sm:items-center sm:gap-4">
+                <div className="relative sm:w-80 shrink-0">
+                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500 pointer-events-none" aria-hidden="true" />
+                    <input
+                        type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label={t('searchLabel')} placeholder={t('searchPlaceholder')}
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/15 bg-[#0A0A0A] text-white placeholder:text-neutral-500 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-white/30"
+                    />
                 </div>
-
-                {/* Platform Filter Pills */}
-                <div className="flex flex-wrap justify-center gap-2 mb-12">
-                    {platformFilters.map((filter) => (
+                <div role="group" aria-label={t('platformLabel')} className="mt-4 sm:mt-0 flex flex-wrap gap-2">
+                    {FILTERS.map((f) => (
                         <button
-                            key={filter.id}
-                            onClick={() => setActiveFilter(filter.id)}
-                            className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${activeFilter === filter.id
-                                ? 'bg-white text-black shadow-md shadow-white/10'
-                                : 'bg-transparent text-neutral-400 hover:text-white hover:bg-white/5 border border-white/10'
-                                }`}
-                        >
-                            <span className="text-sm">{filter.icon}</span>
-                            {t(`filters.${filter.translationKey}` as any)}
-                        </button>
+                            key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}
+                            className={`px-3.5 py-2 rounded-full text-sm transition-colors ${filter === f ? 'bg-white text-black font-medium' : 'border border-white/15 text-neutral-300 hover:text-white hover:bg-white/5'}`}
+                        >{t(`filters.${f}`)}</button>
                     ))}
                 </div>
-
-                {/* Tool Count */}
-                <p className="text-xs font-semibold text-neutral-500 mb-6 text-center">
-                    {t('showing', { count: filteredTools.length })}
-                </p>
-
-                {/* Tool Cards Grid */}
-                <div className="grid gap-6 sm:grid-cols-2">
-                    {filteredTools.map((tool) => {
-                        const isNew = tool.platforms.some((p) => p !== 'global')
-                        return (
-                            <Link
-                                key={tool.slug}
-                                href={`/tools/${tool.slug}`}
-                                className="group relative rounded-2xl border border-white/10 bg-[#0A0A0A] p-7 hover:bg-white/[0.04] hover:border-white/20 hover:shadow-xl hover:shadow-black/50 hover:-translate-y-0.5 transition-all duration-300"
-                            >
-                                {/* Platform Badges */}
-                                <div className="absolute top-4 right-4 flex gap-1.5">
-                                    {isNew && (
-                                        <span className="text-[9px] font-bold tracking-wider px-2 py-0.5 rounded-full bg-white/10 border border-white/20 text-white">
-                                            {t('new')}
-                                        </span>
-                                    )}
-                                    {tool.platforms.filter((p) => p !== 'global').map((p) => (
-                                        <span
-                                            key={p}
-                                            className="text-[9px] font-semibold tracking-wider px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-neutral-300"
-                                        >
-                                            {platformLabels[p] || p}
-                                        </span>
-                                    ))}
-                                </div>
-
-                                {/* Category */}
-                                <span className="text-[10px] font-bold tracking-wider uppercase text-neutral-500 mb-4 block">
-                                    {categoryLabels[tool.category] || tool.category}
-                                </span>
-
-                                {/* Icon */}
-                                <div className={`w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white mb-5`}>
-                                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={tool.icon} />
-                                    </svg>
-                                </div>
-
-                                {/* Content */}
-                                <h2 className="text-lg font-bold text-white mb-2 group-hover:text-white transition-colors">
-                                    {tool.title}
-                                </h2>
-                                <p className="text-sm text-neutral-400 leading-relaxed mb-5">
-                                    {tool.description}
-                                </p>
-
-                                {/* Arrow */}
-                                <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-neutral-400 group-hover:text-white transition-colors uppercase">
-                                    {t('start')}
-                                    <svg className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                                    </svg>
-                                </span>
-                            </Link>
-                        )
-                    })}
-                </div>
-
-                <div className="mt-16 rounded-2xl bg-[#0A0A0A] border border-white/10 p-8 sm:p-10 text-center relative overflow-hidden">
-                    <div className="absolute inset-0 bg-[url('/noise.png')] opacity-10 mix-blend-overlay pointer-events-none" />
-                    <h3 className="text-xl font-bold text-white mb-2 relative z-10">{t('cta.title')}</h3>
-                    <p className="text-sm text-neutral-400 mb-6 relative z-10">
-                        {t('cta.description')}
-                    </p>
-                    <a
-                        href="https://prificient.com"
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-black text-sm font-bold hover:bg-neutral-200 transition-colors relative z-10"
-                    >
-                        {t('cta.button')}
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                        </svg>
-                    </a>
-                </div>
             </div>
+
+            <p className="mt-6 text-sm text-neutral-400" role="status">{t('count', { count: matches.length })}</p>
+
+            {matches.length === 0 && (
+                <div className="mt-10 rounded-2xl border border-white/10 p-10 text-center">
+                    <p className="text-neutral-300">{t('empty')}</p>
+                    <button type="button" onClick={() => { setQuery(''); setFilter('all') }} className="mt-4 text-sm font-semibold text-white underline underline-offset-4">{t('clear')}</button>
+                </div>
+            )}
+
+            {CATEGORIES.map((cat) => {
+                const tools = matches.filter((x) => x.category === cat.id)
+                if (!tools.length) return null
+                return (
+                    <section key={cat.id} aria-labelledby={`cat-${cat.id}`} className="mt-12 first-of-type:mt-8">
+                        <h2 id={`cat-${cat.id}`} className="text-xl font-semibold text-white">{cat.title[lang]}</h2>
+                        <p className="mt-1 text-sm text-neutral-400">{cat.description[lang]}</p>
+                        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                            {tools.map((tool) => (
+                                <li key={tool.slug}>
+                                    <Link href={`/tools/${tool.slug}`} className="group flex h-full gap-4 rounded-2xl border border-white/10 bg-[#0A0A0A] p-5 hover:border-white/25 hover:bg-white/[0.04] transition-colors">
+                                        <ToolIcon d={tool.icon} className="w-6 h-6 shrink-0 mt-0.5 text-neutral-300" />
+                                        <span className="min-w-0 flex-1">
+                                            <span className="flex items-start justify-between gap-2">
+                                                <span className="font-semibold text-white leading-snug">{tool.title[lang]}</span>
+                                                <ArrowRight className="w-4 h-4 mt-1 shrink-0 text-neutral-600 group-hover:text-white group-hover:translate-x-0.5 transition-all" aria-hidden="true" />
+                                            </span>
+                                            <span className="mt-1.5 block text-sm text-neutral-400 leading-relaxed">{tool.description[lang]}</span>
+                                        </span>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )
+            })}
         </div>
     )
 }

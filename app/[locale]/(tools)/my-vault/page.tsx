@@ -1,11 +1,15 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
+import { setRequestLocale } from 'next-intl/server'
 import VaultClient from '@/components/tools/VaultClient'
+import { NOINDEX } from '@/lib/seo'
 
-export const metadata: Metadata = {
-    title: 'Finansal Kasam | Prificient',
-    description: 'Geçmiş finansal analizlerinizi, profil özetinizi ve işletme sağlık geçmişinizi güvenle görüntüleyin.',
+type Props = { params: Promise<{ locale: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    return { title: { absolute: (await params).locale === 'en' ? 'My vault | Prificient Tools' : 'Kasam | Prificient Tools' }, robots: NOINDEX }
 }
 
-export default function MyVaultPage() {
+export default async function MyVaultPage({ params }: Props) {
+    setRequestLocale((await params).locale)
     return <VaultClient />
 }

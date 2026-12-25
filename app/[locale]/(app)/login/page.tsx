@@ -53,8 +53,7 @@ export default function AuthPage() {
           const user = data.user;
           const userEmail = (user?.email || '').toLowerCase().trim();
           const isAdmin = ['can@prificient.com', 'info@prificient.com', 'mcanakarofficial@gmail.com'].includes(userEmail) ||
-            user?.app_metadata?.role === 'prificient_admin' ||
-            user?.user_metadata?.role === 'prificient_admin';
+            user?.app_metadata?.role === 'prificient_admin';
 
           if (isAdmin) {
             router.push('/admin')
