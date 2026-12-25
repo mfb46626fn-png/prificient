@@ -1,262 +1,117 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
-import { CheckCircle2, Info, Loader2, AlertCircle } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { useState } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
+import { CheckCircle2, ChevronDown, Info, Loader2 } from 'lucide-react'
 import { LegalSheet } from '@/components/legal/LegalSheet'
 import { analyticsEvents } from '@/lib/analytics'
+import { asLang, pageUrl, TOOLS_URL } from '@/lib/seo'
 
-interface WaitlistFormProps {
-    id?: string
-    initialEmail?: string
-}
+type Status = 'idle' | 'busy' | 'success' | 'already'
+type ErrorKey = 'invalidEmail' | 'tooMany' | 'genericError'
 
-export default function WaitlistForm({ id = 'waitlist-form', initialEmail = '' }: WaitlistFormProps) {
+const PLATFORMS = [['Trendyol', 'trendyol'], ['Hepsiburada', 'hepsiburada'], ['Shopify', 'shopify'], ['Amazon', 'amazon'], ['Etsy', 'etsy'], ['Diğer', 'other']] as const
+const VOLUMES = [['0-100', '0-100'], ['100-1000', '100-1.000'], ['1000+', '1.000+']] as const
+
+export default function WaitlistForm() {
     const t = useTranslations('MarketingHome.waitlist')
-
-    const [email, setEmail] = useState(initialEmail)
+    const lang = asLang(useLocale())
+    const [email, setEmail] = useState('')
     const [platform, setPlatform] = useState('')
     const [orderVolume, setOrderVolume] = useState('')
     const [consent, setConsent] = useState(false)
     const [honeypot, setHoneypot] = useState('')
+    const [status, setStatus] = useState<Status>('idle')
+    const [error, setError] = useState<ErrorKey | null>(null)
 
-    const [loading, setLoading] = useState(false)
-    const [status, setStatus] = useState<'idle' | 'success' | 'already_registered' | 'error'>('idle')
-    const [errorMessage, setErrorMessage] = useState('')
-
-    // Üstteki kısa formda yazılan adres buraya taşınır
-    useEffect(() => {
-        if (initialEmail) setEmail(initialEmail)
-    }, [initialEmail])
-
-    const handleSubmit = async (e: React.FormEvent) => {
+    const submit = async (e: React.FormEvent) => {
         e.preventDefault()
-        setErrorMessage('')
-
-        if (!consent) {
-            setErrorMessage(t('consentText'))
-            return
-        }
-
-        setLoading(true)
-
+        setError(null); setStatus('busy')
         try {
-            const response = await fetch('/api/waitlist', {
+            const res = await fetch('/api/waitlist', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    email,
-                    platform,
-                    orderVolume,
-                    consent,
-                    source: 'landing',
-                    hp: honeypot,
-                }),
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, platform, orderVolume, consent, source: 'landing', hp: honeypot }),
             })
-
-            const data = await response.json()
-
-            if (!response.ok) {
-                throw new Error(data.error || t('genericError'))
+            if (!res.ok) {
+                setError(res.status === 429 ? 'tooMany' : res.status === 400 ? 'invalidEmail' : 'genericError')
+                setStatus('idle')
+                return
             }
-
-            // Track analytics event
+            const data = await res.json()
             analyticsEvents.waitlistSubmit(platform, orderVolume)
-
-            if (data.alreadyRegistered) {
-                setStatus('already_registered')
-            } else {
-                setStatus('success')
-            }
-        } catch (err: any) {
-            console.error('Waitlist submission error:', err)
-            setStatus('error')
-            setErrorMessage(err.message || t('genericError'))
-        } finally {
-            setLoading(false)
+            setStatus(data.alreadyRegistered ? 'already' : 'success')
+        } catch {
+            setError('genericError'); setStatus('idle')
         }
     }
 
-    if (status === 'success') {
+    if (status === 'success' || status === 'already') {
+        const done = status === 'success'
+        const Icon = done ? CheckCircle2 : Info
         return (
-            <motion.div
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="p-8 sm:p-12 rounded-3xl border border-white/10 bg-[#0a0a0a] text-center"
-            >
-                <div className="w-14 h-14 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl flex items-center justify-center mx-auto mb-6 text-emerald-400">
-                    <CheckCircle2 className="w-8 h-8" />
-                </div>
-                <h3 className="text-2xl font-bold text-white mb-3">
-                    {t('successTitle')}
-                </h3>
-                <p className="text-white/60 leading-relaxed max-w-lg mx-auto text-sm sm:text-base">
-                    {t('successDescription')}
+            <div role="status" className="border-t border-white pt-6">
+                <Icon className={`w-8 h-8 ${done ? 'text-emerald-400' : 'text-neutral-300'}`} aria-hidden="true" />
+                <h3 className="mt-4 text-2xl font-semibold">{t(done ? 'successTitle' : 'alreadyRegisteredTitle')}</h3>
+                <p className="mt-2 leading-relaxed text-neutral-300">{t(done ? 'successDescription' : 'alreadyRegisteredDescription')}</p>
+                <p className="mt-6 text-sm leading-relaxed text-neutral-400">
+                    {t('tryTools')}{' '}
+                    <a href={pageUrl(TOOLS_URL, lang)} className="text-white underline underline-offset-4 decoration-neutral-500 hover:decoration-white">{t('toolsLink')}</a>
                 </p>
-                <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs text-white/40">
-                    <span>{t('tryTools')}</span>
-                    <a
-                        href="https://tools.prificient.com"
-                        className="text-white hover:text-white/80 font-medium underline underline-offset-4"
-                    >
-                        {t('toolsLink')} &rarr;
-                    </a>
-                </div>
-            </motion.div>
+            </div>
         )
     }
 
-    if (status === 'already_registered') {
-        return (
-            <motion.div
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="p-8 sm:p-12 rounded-3xl border border-white/10 bg-[#0a0a0a] text-center"
-            >
-                <div className="w-14 h-14 bg-blue-500/10 border border-blue-500/20 rounded-2xl flex items-center justify-center mx-auto mb-6 text-blue-400">
-                    <Info className="w-8 h-8" />
-                </div>
-                <h3 className="text-2xl font-bold text-white mb-3">
-                    {t('alreadyRegisteredTitle')}
-                </h3>
-                <p className="text-white/60 leading-relaxed max-w-lg mx-auto text-sm sm:text-base">
-                    {t('alreadyRegisteredDescription')}
-                </p>
-                <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs text-white/40">
-                    <span>{t('tryTools')}</span>
-                    <a
-                        href="https://tools.prificient.com"
-                        className="text-white hover:text-white/80 font-medium underline underline-offset-4"
-                    >
-                        {t('toolsLink')} &rarr;
-                    </a>
-                </div>
-            </motion.div>
-        )
-    }
+    const field = 'block w-full h-12 rounded-lg border border-neutral-600 bg-black px-4 text-base text-white placeholder:text-neutral-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white'
+    const label = 'block mb-2 text-sm font-medium text-neutral-200'
 
     return (
-        <form id={id} onSubmit={handleSubmit} className="space-y-6 text-left scroll-mt-32">
-            {/* Honeypot field for bot protection */}
-            <div className="hidden" aria-hidden="true" style={{ display: 'none' }}>
-                <label htmlFor="hp_company_website">Lütfen bu alanı boş bırakın</label>
+        <form id="waitlist-form" onSubmit={submit} className="space-y-6">
+            {/* Botlar için tuzak alan */}
+            <div style={{ display: 'none' }} aria-hidden="true">
+                <input type="text" name="hp_company_website" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off" />
+            </div>
+
+            <div>
+                <label htmlFor="waitlist-email" className={label}>{t('emailLabel')}</label>
                 <input
-                    type="text"
-                    id="hp_company_website"
-                    name="hp_company_website"
-                    value={honeypot}
-                    onChange={(e) => setHoneypot(e.target.value)}
-                    tabIndex={-1}
-                    autoComplete="off"
+                    id="waitlist-email" type="email" required autoComplete="email" placeholder={t('emailPlaceholder')} value={email} onChange={(e) => setEmail(e.target.value)}
+                    aria-invalid={error === 'invalidEmail'} aria-describedby={error ? 'waitlist-error' : undefined} className={field}
                 />
             </div>
 
-            {status === 'error' && (
-                <div
-                    role="alert"
-                    className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-medium flex items-center gap-3"
-                >
-                    <AlertCircle className="w-5 h-5 flex-shrink-0" />
-                    <span>{errorMessage}</span>
-                </div>
-            )}
-
-            {/* Email (Mandatory) */}
-            <div className="space-y-2">
-                <label htmlFor="waitlist-email" className="block text-sm font-semibold text-white/90">
-                    {t('emailLabel')} <span className="text-red-400">*</span>
-                </label>
-                <input
-                    id="waitlist-email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder={t('emailPlaceholder')}
-                    className="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 focus:bg-white/[0.07] transition-all text-sm sm:text-base"
-                />
+            <div className="grid sm:grid-cols-2 gap-6">
+                {([
+                    ['waitlist-platform', t('platformLabel'), t('platformPlaceholder'), platform, setPlatform, PLATFORMS.map(([v, k]) => [v, t(`platformOptions.${k}`)])],
+                    ['waitlist-volume', t('orderVolumeLabel'), t('orderVolumePlaceholder'), orderVolume, setOrderVolume, VOLUMES],
+                ] as const).map(([id, text, empty, value, set, options]) => (
+                    <div key={id}>
+                        <label htmlFor={id} className={label}>{text}</label>
+                        <div className="relative">
+                            <select id={id} value={value} onChange={(e) => set(e.target.value)} className={`${field} appearance-none pr-10`}>
+                                <option value="">{empty}</option>
+                                {options.map(([v, name]) => <option key={v} value={v}>{name}</option>)}
+                            </select>
+                            <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 pointer-events-none" aria-hidden="true" />
+                        </div>
+                    </div>
+                ))}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {/* Platform (Optional) */}
-                <div className="space-y-2">
-                    <label htmlFor="waitlist-platform" className="block text-sm font-semibold text-white/90">
-                        {t('platformLabel')}
-                    </label>
-                    <select
-                        id="waitlist-platform"
-                        value={platform}
-                        onChange={(e) => setPlatform(e.target.value)}
-                        className="w-full px-4 py-3.5 rounded-xl bg-[#111111] border border-white/10 text-white focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all text-sm sm:text-base appearance-none cursor-pointer"
-                    >
-                        <option value="" className="text-white/40">{t('platformPlaceholder')}</option>
-                        <option value="Trendyol">{t('platformOptions.trendyol')}</option>
-                        <option value="Hepsiburada">{t('platformOptions.hepsiburada')}</option>
-                        <option value="Shopify">{t('platformOptions.shopify')}</option>
-                        <option value="Amazon">{t('platformOptions.amazon')}</option>
-                        <option value="Etsy">{t('platformOptions.etsy')}</option>
-                        <option value="Diğer">{t('platformOptions.other')}</option>
-                    </select>
-                </div>
+            <label className="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 w-5 h-5 shrink-0 accent-white" />
+                <span className="text-sm leading-relaxed text-neutral-300">
+                    {t('consentBefore')}{' '}
+                    <LegalSheet type="privacy" triggerText={t('consentLink')} triggerClassName="inline text-white underline underline-offset-2" />
+                    {t('consentAfter') && ` ${t('consentAfter')}`}
+                </span>
+            </label>
 
-                {/* Order Volume (Optional) */}
-                <div className="space-y-2">
-                    <label htmlFor="waitlist-volume" className="block text-sm font-semibold text-white/90">
-                        {t('orderVolumeLabel')}
-                    </label>
-                    <select
-                        id="waitlist-volume"
-                        value={orderVolume}
-                        onChange={(e) => setOrderVolume(e.target.value)}
-                        className="w-full px-4 py-3.5 rounded-xl bg-[#111111] border border-white/10 text-white focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all text-sm sm:text-base appearance-none cursor-pointer"
-                    >
-                        <option value="" className="text-white/40">{t('orderVolumePlaceholder')}</option>
-                        <option value="0-100">0 - 100 {t('ordersPerMonth')}</option>
-                        <option value="100-1000">100 - 1.000 {t('ordersPerMonth')}</option>
-                        <option value="1000+">1.000+ {t('ordersPerMonth')}</option>
-                    </select>
-                </div>
-            </div>
+            {error && <p id="waitlist-error" role="alert" className="text-sm text-red-400">{t(error)}</p>}
 
-            {/* KVKK / Privacy Consent (Mandatory) */}
-            <div className="pt-2">
-                <label className="flex items-start gap-3 cursor-pointer group">
-                    <input
-                        type="checkbox"
-                        required
-                        checked={consent}
-                        onChange={(e) => setConsent(e.target.checked)}
-                        className="mt-1 w-4 h-4 rounded border-white/20 bg-white/5 text-white focus:ring-white/30 cursor-pointer accent-white"
-                    />
-                    <span className="text-xs sm:text-sm text-white/60 leading-relaxed select-none">
-                        {t('consentBefore')}{' '}
-                        <LegalSheet
-                            type="privacy"
-                            triggerText={t('consentLink')}
-                            triggerClassName="text-white underline underline-offset-2 hover:text-white/80 inline font-medium"
-                        />{' '}
-                        {t('consentAfter')}
-                    </span>
-                </label>
-            </div>
-
-            {/* Submit Button */}
-            <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-4 px-6 rounded-xl bg-white text-black font-bold text-base hover:bg-neutral-200 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-white/10"
-            >
-                {loading ? (
-                    <>
-                        <Loader2 className="w-5 h-5 animate-spin" />
-                        <span>{t('submitting')}</span>
-                    </>
-                ) : (
-                    <span>{t('submitButton')}</span>
-                )}
+            <button type="submit" disabled={status === 'busy'} className="w-full h-12 rounded-lg bg-white text-black font-semibold hover:bg-neutral-200 disabled:opacity-60 transition-colors flex items-center justify-center gap-2">
+                {status === 'busy' && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
+                {status === 'busy' ? t('submitting') : t('submitButton')}
             </button>
         </form>
     )

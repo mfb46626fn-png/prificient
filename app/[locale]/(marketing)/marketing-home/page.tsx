@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import { setRequestLocale } from 'next-intl/server'
-import MarketingHomeClient from '@/components/marketing/MarketingHomeClient'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
+import MarketingHome, { FAQ_KEYS } from '@/components/marketing/MarketingHome'
 import { routing } from '@/i18n/routing'
 import { asLang, ldJson, organizationLd, pageMetadata, SITE_URL } from '@/lib/seo'
 
@@ -22,14 +22,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function MarketingHomePage({ params }: Props) {
     const { locale } = await params
     setRequestLocale(locale)
+    const t = await getTranslations('MarketingHome.faq')
     const graph = [
         organizationLd,
         { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: 'Prificient', inLanguage: ['tr', 'en'], publisher: { '@id': `${SITE_URL}/#organization` } },
+        { '@type': 'FAQPage', inLanguage: asLang(locale), mainEntity: FAQ_KEYS.map((k) => ({ '@type': 'Question', name: t(`${k}.q`), acceptedAnswer: { '@type': 'Answer', text: t(`${k}.a`) } })) },
     ]
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(graph) }} />
-            <MarketingHomeClient />
+            <MarketingHome />
         </>
     )
 }

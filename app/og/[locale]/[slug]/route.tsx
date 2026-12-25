@@ -15,7 +15,7 @@ const EXTRA: Record<string, { title: Record<Lang, string>; text: Record<Lang, st
         brand: 'Prificient Tools', host: 'tools.prificient.com',
     },
     marketing: {
-        title: { tr: 'E-ticarette gösterişli ciroyu değil, gerçek kârı görün.', en: 'See real profit in e-commerce, not vanity revenue.' },
+        title: { tr: 'E-ticarette ciroyu değil, gerçek kârı görün.', en: 'See your store’s real profit, not just revenue.' },
         text: { tr: 'Net kâr paneli geliştirme aşamasında. Bekleme listesi açık.', en: 'Net profit dashboard in development. The waitlist is open.' },
         brand: 'Prificient', host: 'prificient.com',
     },

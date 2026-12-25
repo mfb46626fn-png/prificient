@@ -185,3 +185,36 @@
   --sidebar-ring: oklch(0.556 0 0);
 
 }
+
+/* ─── prificient.com tanıtım sayfası ─── */
+/* Archivo iki dosya: temel harfler ve yalnızca ğ ş ı İ ₺ gibi ek harfler */
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/archivo-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 100% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/archivo-tr.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 100% 125%;
+  font-display: swap;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA;
+}
+
+.marketing {
+  font-family: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+}
+
+.marketing .font-wide {
+  font-stretch: 118%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.marketing) {
+    scroll-behavior: smooth;
+  }
+}
